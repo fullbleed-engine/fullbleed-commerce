@@ -124,13 +124,25 @@ def prepare(output, plugin_zip=None):
     return record
 
 
-if __name__ == '__main__':
+def write_github_output(path, record):
+    """Append a single version after the caller has verified the complete staged tree."""
+    version = record['version']
+    require(isinstance(version, str) and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version),
+            'Release version must be a numeric major.minor.patch value')
+    with path.open('a', encoding='utf-8', newline='\n') as output:
+        output.write('version=' + version + '\n')
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'target/wordpress-release')
     parser.add_argument('--plugin-zip', type=Path)
-    parser.add_argument('--verify', action='store_true', help='Verify an already prepared artifact without network or writes.')
+    parser.add_argument('--verify', action='store_true', help='Verify an already prepared artifact without network or staging changes.')
     parser.add_argument('--svn-checkout', type=Path, help='Also verify the actual staged SVN trunk, tag and assets.')
-    args = parser.parse_args()
+    parser.add_argument('--github-output', type=Path, help='Append the verified version to a GitHub Actions output file. Requires --verify.')
+    args = parser.parse_args(argv)
+    if args.github_output and not args.verify:
+        parser.error('--github-output requires --verify')
     if args.verify:
         record = json.loads((args.output / 'manifest.json').read_text(encoding='utf-8'))
         verify_tree(args.output / 'plugin', record['pluginFiles'])
@@ -141,5 +153,11 @@ if __name__ == '__main__':
         for path in ['trunk', 'tags/' + record['version']]:
             verify_tree(args.svn_checkout / path, record['pluginFiles'])
         verify_tree(args.svn_checkout / 'assets', record['assets'])
+    if args.github_output:
+        write_github_output(args.github_output, record)
     print(json.dumps({'version': record['version'], 'pluginFiles': len(record['pluginFiles']),
                       'assets': len(record['assets']), 'changedReleaseFiles': record['changedReleaseFiles']}))
+
+
+if __name__ == '__main__':
+    main()

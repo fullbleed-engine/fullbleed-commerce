@@ -40,7 +40,7 @@ jobs:
         run: python tools/prepare-wordpress-release.py
       - name: Read verified version
         id: version
-        run: echo "version=$(python -c 'import json; print(json.load(open("target/wordpress-release/manifest.json"))["version"])')" >> "$GITHUB_OUTPUT"
+        run: python tools/prepare-wordpress-release.py --verify --github-output "$GITHUB_OUTPUT"
       - name: Rehearse SVN upload without credentials or a commit
         uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         with:
@@ -85,7 +85,7 @@ jobs:
           fi
       - name: Read verified version
         id: version
-        run: echo "version=$(python -c 'import json; print(json.load(open("target/wordpress-release/manifest.json"))["version"])')" >> "$GITHUB_OUTPUT"
+        run: python tools/prepare-wordpress-release.py --verify --github-output "$GITHUB_OUTPUT"
       - name: Publish free plugin and listing assets
         uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         env:
