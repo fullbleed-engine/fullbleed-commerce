@@ -12,6 +12,9 @@ on:
       - 'tools/plugin-metadata.mjs'
       - 'tools/check-browser.py'
       - 'tools/editor_typography.py'
+      - 'tools/check-wordpress.py'
+      - 'tools/check-upgrade.mjs'
+      - 'tools/check-playground-prebuilt.mjs'
       - 'tools/browser_runtime.py'
       - 'tools/browser-requirements.txt'
       - 'tools/seed-wordpress.php'
@@ -28,6 +31,9 @@ on:
       - 'tools/plugin-metadata.mjs'
       - 'tools/check-browser.py'
       - 'tools/editor_typography.py'
+      - 'tools/check-wordpress.py'
+      - 'tools/check-upgrade.mjs'
+      - 'tools/check-playground-prebuilt.mjs'
       - 'tools/browser_runtime.py'
       - 'tools/browser-requirements.txt'
       - 'tools/seed-wordpress.php'
@@ -42,7 +48,11 @@ concurrency:
 jobs:
   plugin-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
+    env:
+      # This job uses published binaries. In particular, its native WordPress
+      # fixture does not need Playground's optional node-gyp installation step.
+      npm_config_ignore_scripts: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@v6
@@ -50,8 +60,12 @@ jobs:
           node-version: 26.10.0
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run setup:playground
       - run: npm run build
+      - name: Test the packaged renderer and shared editor
+        run: |
+          mkdir -p target
+          npm test | tee target/directory-node-tests.tap
+      - run: node tools/build-playground.mjs --check
       - run: npm run pack
       - name: Extract the exact free plugin archive
         run: |
@@ -79,17 +93,28 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Verify the packaged editor in native WordPress
+      - name: Verify the packaged editor and order authorization in WordPress
         env:
           FULLBLEED_TEST_URL: http://127.0.0.1:8888
           FULLBLEED_TEST_LABEL: wordpress-directory
         run: |
+          wp-env run cli wp option update woocommerce_custom_orders_table_enabled yes
           wp-env run cli wp eval-file wp-content/fullbleed-test-seed.php
           wp-env run cli wp core version > target/directory-runtime.txt
           wp-env run cli wp plugin list --format=json >> target/directory-runtime.txt
-          python -m pip install -r tools/browser-requirements.txt
-          python -m playwright install --with-deps chrome
-          python tools/check-browser.py
+          python -m pip install --only-binary=:all: -r tools/browser-requirements.txt requests==2.34.2
+          python -m playwright install --with-deps chrome firefox webkit
+          python tools/check-wordpress.py
+          for browser in chrome firefox webkit; do
+            FULLBLEED_TEST_BROWSER="$browser" python tools/check-browser.py
+          done
+      - name: Verify upgrades from the current public release
+        run: |
+          # Plugin Check selects Node 24 for its fixture tools. Its ABI has a
+          # bundled fs-ext binary; fail instead of compiling if that is absent.
+          node tools/check-playground-prebuilt.mjs
+          node tools/check-upgrade.mjs --hpos
+          node tools/check-upgrade.mjs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         if: always()
         with:
@@ -99,5 +124,8 @@ jobs:
             dist/packages.json
             output/browser/wordpress-directory-*
             target/directory-runtime.txt
+            target/directory-node-tests.tap
+            output/wordpress/verification.json
+            output/upgrade/
             wordpress/fullbleed-commerce/assets/generated/build.json
           retention-days: 14
