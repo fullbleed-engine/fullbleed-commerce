@@ -1,5 +1,8 @@
 """Release packaging checks: wrong artifacts and unexpected files fail closed."""
 import importlib.util
+import json
+from contextlib import redirect_stdout
+from io import StringIO
 from io import BytesIO
 from pathlib import Path
 import stat
@@ -88,6 +91,37 @@ class ReleaseChecks(unittest.TestCase):
             (root / 'extra.txt').write_text('unexpected')
             with self.assertRaisesRegex(ValueError, 'Unexpected'):
                 release.verify_tree(root, expected)
+
+    def test_github_output_rejects_injected_or_invalid_versions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / 'github-output'
+            output.write_bytes(b'existing=value\n')
+            for version in ['0.1.6\nother=bad', '0.1.6\r', '../escape', '0.1', None]:
+                with self.subTest(version=version), self.assertRaisesRegex(ValueError, 'Release version'):
+                    release.write_github_output(output, {'version': version})
+                self.assertEqual(output.read_bytes(), b'existing=value\n')
+
+    def test_cli_outputs_version_only_after_all_staged_files_pass(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            staged, output = root / 'staged', root / 'github-output'
+            (staged / 'plugin').mkdir(parents=True)
+            (staged / 'assets').mkdir()
+            (staged / 'plugin/file.txt').write_bytes(b'expected')
+            (staged / 'assets/image.txt').write_bytes(b'listing')
+            record = {'version': '0.1.6', 'pluginFiles': release.manifest({'file.txt': b'expected'}),
+                      'assets': release.manifest({'image.txt': b'listing'}), 'changedReleaseFiles': ['readme.txt']}
+            (staged / 'manifest.json').write_text(json.dumps(record), encoding='utf-8')
+            output.write_bytes(b'existing=value\n')
+            arguments = ['--verify', '--output', str(staged), '--github-output', str(output)]
+            (staged / 'assets/image.txt').write_bytes(b'altered')
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                release.main(arguments)
+            self.assertEqual(output.read_bytes(), b'existing=value\n')
+            (staged / 'assets/image.txt').write_bytes(b'listing')
+            with redirect_stdout(StringIO()):
+                release.main(arguments)
+            self.assertEqual(output.read_bytes(), b'existing=value\nversion=0.1.6\n')
 
 
 if __name__ == '__main__':
