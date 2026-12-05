@@ -23,6 +23,7 @@ parser.add_argument('--output', type=Path, default=Path('output/wordpress-direct
 parser.add_argument('--candidate-editor', type=Path, help='Test a local editor bundle in this owned disposable store; never publish these captures as released UI.')
 parser.add_argument('--require-fonts', action='store_true', help='Fail if the visual editor does not load every bundled font.')
 parser.add_argument('--require-local-icons', action='store_true', help='Require the bundled icon assets and block the former CDN fallback.')
+parser.add_argument('--require-typography', action='store_true', help='Require selected typography controls to match the rendered heading.')
 parser.add_argument('--local-verification', type=Path, help='For loopback capture, the runtime record written by check-playground.mjs --serve.')
 args = parser.parse_args()
 parsed = urlsplit(args.url)
@@ -150,6 +151,15 @@ with sync_playwright() as pw:
         canvas_fonts = canvas.locator('body').evaluate('async element => { const doc = element.ownerDocument; await doc.fonts.ready; return {headingFamily: doc.defaultView.getComputedStyle(doc.querySelector("h1")).fontFamily, faces: Array.from(doc.fonts, font => ({family: font.family, status: font.status}))}; }')
         (args.output / 'visual-editor-fonts.json').write_text(json.dumps(canvas_fonts, indent=2) + '\n', encoding='utf-8')
         canvas.locator('h1').click()
+        typography = None
+        if args.require_typography:
+            typography = canvas.locator('h1').evaluate('e => { const s=getComputedStyle(e); return {family:s.fontFamily.replaceAll("\\\"", ""), size:Math.round(parseFloat(s.fontSize)*750)/1000, weight:s.fontWeight, color:s.color}; }')
+            expect(frame.locator('.gjs-sm-property__font-family select')).to_have_value(typography['family'])
+            expect(frame.locator('.gjs-sm-property__font-size input')).to_have_value(str(typography['size']))
+            expect(frame.locator('.gjs-sm-property__font-size select')).to_have_value('pt')
+            expect(frame.locator('.gjs-sm-property__font-weight select')).to_have_value(typography['weight'])
+            expect(frame.locator('.gjs-sm-property__color input')).to_have_value(typography['color'])
+            check('Selected typography matches the canvas font, point size, weight and color', True)
         (args.output / 'style-controls.html').write_text(frame.locator('[data-styles]').inner_html(), encoding='utf-8')
         controls = frame.locator('.gjs-sm-property__font-size').evaluate('e => { const input = e.querySelector("input"); const style = getComputedStyle(input); return {valueWidth: input.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), unitWidth: e.querySelector("select").getBoundingClientRect().width}; }')
         if args.require_fonts:
@@ -166,6 +176,8 @@ with sync_playwright() as pw:
         candidate = {name: sha256((args.candidate_editor / name).read_bytes()).hexdigest() for name in ['editor.js', 'editor.css']} if args.candidate_editor else None
         record = {'checkedAt': datetime.now(timezone.utc).isoformat(), 'url': args.url, 'browser': browser.version, 'pluginVersion': args.version, 'syntheticOnly': True, 'checks': checks, 'assets': assets, 'pageErrors': errors, 'canvasFonts': canvas_fonts, 'styleControls': controls, 'iconAssets': icons, 'iconResponses': icon_responses, 'blockedIconRequests': blocked_icons, 'candidateEditor': candidate, 'captureMethod': 'Native Playwright element screenshots. Candidate injection, if any, is recorded separately; captures with candidateEditor are not released-plugin evidence.'}
         record.update({'environment': 'public temporary Playground' if public else 'local disposable Playground', 'localVerification': runtime, 'externalRequests': external_requests})
+        if typography is not None:
+            record['selectedTypography'] = typography
         (args.output / 'capture-verification.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     except Exception:
         page.screenshot(path=str(args.output / 'failure.png'), full_page=True)
