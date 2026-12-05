@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-05T13:08:40.480324+00:00",
+  "checkedAt": "2026-12-05T17:04:25.894977+00:00",
   "status": "Prepared for initial SVN publication. Hosting was approved October 9 after review of 0.1.5; directory publication is pending.",
-  "pluginVersion": "0.1.7",
-  "pluginZipSha256": "7d4dcfb890e040ceca5a2e74b704e9d9154d66eba2737b12052f6f72f2964dd6",
+  "pluginVersion": "0.1.8",
+  "pluginZipSha256": "05c985dd953db8345d15da3304a2009358287327be4db651a74751c98b66f0e2",
   "samplePdfSha256": "017f95805beb45dcdb71a937c865aeac21f488f15e35f446bfb51dbe59659d91",
   "samplePreviewSha256": "70188d599e57760bea93ce4f31e287c60bda8bea8db5e4ef0c84a5ab787dcff1",
   "browser": "157.0.8103.80",
   "capture": {
-    "checkedAt": "2026-12-05T13:06:46.483802+00:00",
-    "url": "https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/b7ec144588f1b96d029be7503679c81cb005f9d9/playground/blueprint.json",
+    "checkedAt": "2026-12-05T17:03:16.866978+00:00",
+    "url": "https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/81e3c9a9f79fe52d3db82577df9c0ec7cfa4b448/playground/blueprint.json",
     "browser": "157.0.8103.80",
-    "pluginVersion": "0.1.7",
+    "pluginVersion": "0.1.8",
     "syntheticOnly": true,
     "checks": [
       "Disposable sample store opened",
       "Temporary storage is active",
       "Only the free Studio design is enabled",
-      "Free preview version is 0.1.7",
+      "Free preview version is 0.1.8",
       "Actual PDF contains the fictional order and store total",
       "Repeated browser generation produces identical PDF bytes",
       "Editor icons load from local plugin assets without the CDN",
@@ -44,8 +44,8 @@
       },
       {
         "file": "screenshot-3.png",
-        "bytes": 130092,
-        "sha256": "bad98db6e32fb2ae533983820c776f8f5c2aa3c57df97bf02bafe4b3112107e1"
+        "bytes": 130134,
+        "sha256": "780835baa05ca90701abee1c59a2afa42ceb816b61e2323360d78430a5d0e63b"
       }
     ],
     "pageErrors": [],
@@ -75,17 +75,17 @@
       "unitWidth": 44
     },
     "iconAssets": {
-      "href": "https://wpsandbox.wordpress.net/scope:utng-dnnx-dqns/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
+      "href": "https://wpsandbox.wordpress.net/scope:tcjw-juha-euav/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
       "sameOrigin": true,
       "loaded": true
     },
     "iconResponses": [
       {
-        "url": "https://wpsandbox.wordpress.net/scope:utng-dnnx-dqns/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
+        "url": "https://wpsandbox.wordpress.net/scope:tcjw-juha-euav/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
         "status": 200
       },
       {
-        "url": "https://wpsandbox.wordpress.net/scope:utng-dnnx-dqns/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.woff2",
+        "url": "https://wpsandbox.wordpress.net/scope:tcjw-juha-euav/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.woff2",
         "status": 200
       }
     ],
@@ -105,8 +105,8 @@
   "assets": [
     {
       "file": "banner-1544x500.png",
-      "bytes": 134365,
-      "sha256": "10386ffebf8e3537b7d880e9ff7481afef6b218d6f574e1c04c33abae44baac0",
+      "bytes": 134368,
+      "sha256": "079d185504329715556e513e6a161e78c8e2e68f2d15be784d5ac00ab2141772",
       "dimensions": [
         1544,
         500
@@ -124,7 +124,7 @@
     {
       "file": "blueprints/blueprint.json",
       "bytes": 6964,
-      "sha256": "b23bddbb8256af329e7f7751ccb4b74b3222ccfd349a89b4eb0a86a29c85225a"
+      "sha256": "4eb835fa2c35d52f82fb0c30644b1564fa0b528a64c22674f414352057ba5068"
     },
     {
       "file": "icon-128x128.png",
@@ -169,8 +169,8 @@
     },
     {
       "file": "screenshot-3.png",
-      "bytes": 130092,
-      "sha256": "bad98db6e32fb2ae533983820c776f8f5c2aa3c57df97bf02bafe4b3112107e1",
+      "bytes": 130134,
+      "sha256": "780835baa05ca90701abee1c59a2afa42ceb816b61e2323360d78430a5d0e63b",
       "dimensions": [
         1350,
         868
@@ -186,7 +186,7 @@
       ]
     }
   ],
-  "readmeSha256": "3b1fe9079b44a396dbe8aef9b497dc6e278cd998d77cfee2a0089e008bca30c8",
+  "readmeSha256": "5d7d12f84959e8d7a402f58f4c08d7a2e976a33cee316a8bb6a0372dd2a83152",
   "blueprintMatchesPublicDemoSource": true,
   "claims": [
     "Only free plugin features are shown.",

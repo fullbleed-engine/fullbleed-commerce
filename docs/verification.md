@@ -1,8 +1,21 @@
 # Preview verification
 
-The WordPress **0.1.6** preview pairs with the unchanged **Pro 0.1.2** add-on.
+The WordPress **0.1.8** preview pairs with the unchanged **Pro 0.1.2** add-on.
 All checks use synthetic order data. This is an evaluation preview, not
 marketplace approval or a live paid service.
+
+## 0.1.8 renderer and automation verification
+
+The browser and server renderer now use the published Fullbleed Node 0.9.6
+package and engine 2.5.51. The [engine update](engine-2551.md) records the exact
+fixture comparison, editor downloads, ZIP upgrades and queued email checks.
+The [release report](release-018-verification.json) binds those checks to the
+public package hashes and source commit. Pro 0.1.2 remains byte-for-byte unchanged.
+
+The released plugin also passes 12 checks in a new, temporary public Playground,
+including local fonts/icons, actual selected typography and repeated PDF downloads.
+The [directory record](wordpress-directory/verification.json) retains those
+captures. WordPress.org SVN publication remains pending; the GitHub preview is available.
 
 ## 0.1.6 engine update
 

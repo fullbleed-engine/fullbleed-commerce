@@ -1,0 +1,328 @@
+{
+  "version": "0.1.8",
+  "sourceCommit": "81e3c9a9f79fe52d3db82577df9c0ec7cfa4b448",
+  "run": 47541210626,
+  "url": "https://github.com/fullbleed-engine/fullbleed-commerce/actions/runs/47541210626",
+  "checks": [
+    {
+      "name": "Node tests",
+      "count": 68,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "WordPress authorization",
+      "count": 46,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Browser editor/PDF checks",
+      "count": 87,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "HPOS and legacy upgrades",
+      "count": 46,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Long-order pagination",
+      "count": 1260,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Numbered template checks",
+      "count": 7,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Server app checks",
+      "count": 19,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Synthetic plans browser checks",
+      "count": 32,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Container checks",
+      "count": 14,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Container workload checks",
+      "count": 6,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "WooCommerce automation checks",
+      "count": 168,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Customer-download checks",
+      "count": 76,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Public demo checks",
+      "count": 8,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Real TLS and private SMTP checks",
+      "count": 72,
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "Strict WordPress Plugin Check",
+      "conclusion": "SUCCESS"
+    }
+  ],
+  "packages": [
+    {
+      "plugin": "fullbleed-commerce",
+      "version": "0.1.8",
+      "filename": "fullbleed-commerce-0.1.8.zip",
+      "bytes": 3579256,
+      "sha256": "05c985dd953db8345d15da3304a2009358287327be4db651a74751c98b66f0e2",
+      "files": 44
+    },
+    {
+      "plugin": "fullbleed-commerce-pro",
+      "version": "0.1.2",
+      "filename": "fullbleed-commerce-pro-0.1.2.zip",
+      "bytes": 39067,
+      "sha256": "a626c050651a68fa7e4917b3bb8ac2bb3bdcdb4db9d984fec8e0f2b3a14b20ec",
+      "files": 14
+    }
+  ],
+  "runtime": {
+    "orders": [
+      13,
+      14
+    ],
+    "refunded": 15,
+    "wordpress": "7.1.2",
+    "woocommerce": "11.3.1",
+    "php": "8.3.37"
+  },
+  "engine": "2.5.51",
+  "nodePackage": "0.9.6",
+  "proBytesUnchanged": true,
+  "nativeBuildsRun": false,
+  "checkedAt": "2026-12-05T16:58:34.697925+00:00",
+  "status": "Qualified staging preview",
+  "evidence": {
+    "filename": "commerce-0.1.8-verification.zip",
+    "bytes": 24358007,
+    "sha256": "8ce5dd8225c73fb33feff0dfa2243aeb3771073a024c686098a13916e0e75460"
+  },
+  "visualReview": {
+    "status": "passed",
+    "sourceCommit": "81e3c9a9f79fe52d3db82577df9c0ec7cfa4b448",
+    "reviewedAt": "2026-12-05T16:57:29.446000+00:00",
+    "scope": "Visual review of the listed retained fixture pages and UI screenshots, plus separately retained baseline review; not every generated page or arbitrary merchant template.",
+    "pdfPages": [
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-container\\capacity\\long-order-summary.pdf",
+        "pdfSha256": "20d88fefb872e7d29707f935385f57492ed479121529a8163f6cd3f0c2c8ea69",
+        "page": 1,
+        "pages": 8,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\long-order-summary-20d88fefb8-page-1.png",
+        "pngSha256": "765b6e983c71a23b06b4d44beec184bed6141222dc2b94f416f76be6ad836fcf",
+        "observation": "Long item names wrap within the table; recipient and sender are distinct."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-container\\capacity\\long-order-summary.pdf",
+        "pdfSha256": "20d88fefb872e7d29707f935385f57492ed479121529a8163f6cd3f0c2c8ea69",
+        "page": 8,
+        "pages": 8,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\long-order-summary-20d88fefb8-page-8.png",
+        "pngSha256": "be1beeca78426aa6d1c19fb22f6db0df2f9bc0a4a0782630ee640591b564a2e6",
+        "observation": "Repeated table header, final item, total and closing note fit cleanly on the last page."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-container\\capacity\\long-packing-slip.pdf",
+        "pdfSha256": "9436d1d2230f12d432da921f63ba640022cde39e60ab5a983f576b41aecaff12",
+        "page": 8,
+        "pages": 8,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\long-packing-slip-9436d1d223-page-8.png",
+        "pngSha256": "a219f02628fb46ada1f007566da51b5c9602653cd5c3d6a1f3d122c813ba7554",
+        "observation": "Final packing rows and checkboxes remain legible; packing instructions and closing note stay together."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-container\\capacity\\maximum-items-summary.pdf",
+        "pdfSha256": "137199fd7493af1d6301047744ae77963e9585cd00b25236759e132e22bd117c",
+        "page": 20,
+        "pages": 20,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\maximum-items-summary-137199fd74-page-20.png",
+        "pngSha256": "bb2e7c0ac61cae2c466e9a38aff5446686036f40ff727daac158223a7dfeee87",
+        "observation": "The 250-item fixture ends with item 250, total 2,500.00 and the closing note within the page."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\browser\\wordpress-directory-custom.pdf",
+        "pdfSha256": "bd13289bd2d830d82e2d79bddb809088b620ff306ffb2ae711db3ab2aa60486f",
+        "page": 1,
+        "pages": 2,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\wordpress-directory-custom-bd13289bd2-page-1.png",
+        "pngSha256": "10bb22a05622025f292f9ba3865b685798e8b2bfebc83f8395be55a39d78f162",
+        "observation": "Custom heading and original order fields render cleanly, with totals and closing note intact."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\browser\\wordpress-directory-custom.pdf",
+        "pdfSha256": "bd13289bd2d830d82e2d79bddb809088b620ff306ffb2ae711db3ab2aa60486f",
+        "page": 2,
+        "pages": 2,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\wordpress-directory-custom-bd13289bd2-page-2.png",
+        "pngSha256": "f074b4f0f24ad882a2923d18ce6fd9ca5c145daff58687aacb8f5cc7e776b149",
+        "observation": "The authored care appendix begins on its own page with visible 1.1, 1.2 and 2.1 counters."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\browser\\wordpress-directory-firefox-typography.pdf",
+        "pdfSha256": "221b41706eb6b4c82f8b5dc60e0993c1a920669c9db44f8deaa186f399858cf1",
+        "page": 1,
+        "pages": 1,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\wordpress-directory-firefox-typography-221b41706e-page-1.png",
+        "pngSha256": "764b49ae0fb594efc14704426666730fc14d47bd2b7340bd7a225f2a7290e0b7",
+        "observation": "The edited heading size appears in the generated PDF; addresses, items and totals remain clear."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\renderer-deployment\\smtp-queued.pdf",
+        "pdfSha256": "243d060a0d88f05df4e874db439323a14aee90af37581250c1b62b598f38b0b0",
+        "page": 1,
+        "pages": 3,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\smtp-queued-243d060a0d-page-1.png",
+        "pngSha256": "86eb8ecfdb62d1c8d29c03959465476d65ac2ba5e05d8f2d2e0b644fb56f1a29",
+        "observation": "The queued email attachment begins with the saved heading and synthetic order data."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\renderer-deployment\\smtp-queued.pdf",
+        "pdfSha256": "243d060a0d88f05df4e874db439323a14aee90af37581250c1b62b598f38b0b0",
+        "page": 3,
+        "pages": 3,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\smtp-queued-243d060a0d-page-3.png",
+        "pngSha256": "85e11812846b46ca6e30ba56f7368ee82b76ce307225ba5c9e8b7d8ec902624b",
+        "observation": "The queued attachment ends with the remaining rows, total and closing note without clipping."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\renderer-deployment\\smtp-recovery.pdf",
+        "pdfSha256": "8a607457c434ee44b1fb7f13a1decb0c39384018c1351f05e56af4007cd8ca8c",
+        "page": 3,
+        "pages": 3,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\smtp-recovery-8a607457c4-page-3.png",
+        "pngSha256": "85e11812846b46ca6e30ba56f7368ee82b76ce307225ba5c9e8b7d8ec902624b",
+        "observation": "The attachment sent after renderer recovery retains the complete final rows and total."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\renderer-deployment\\https-packing.pdf",
+        "pdfSha256": "2469e6ff37f3096cef9ee3870e413869708a75a5febcc0a8b38e636431c9e711",
+        "page": 1,
+        "pages": 1,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\https-packing-2469e6ff37-page-1.png",
+        "pngSha256": "ca4d7a824e33f4cd834f163e3fde83dcc36ae86e2f0bbd58a128fbb15ca9bf78",
+        "observation": "The PDF received through the real TLS renderer shows packing rows and checkboxes without prices."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\automation\\customer-hpos.pdf",
+        "pdfSha256": "1731e7047ba1b78b91c45b468bbe9185fe1b659fb636a811fbd580482853a577",
+        "page": 1,
+        "pages": 1,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\customer-hpos-1731e7047b-page-1.png",
+        "pngSha256": "9b501f40180f55e444523b55e728588a8425c28e16b5c56444a364a91d17c144",
+        "observation": "The authorized customer download includes the saved custom heading and complete order totals."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-server-runtime\\browser\\shopify-plans-order-summary.pdf",
+        "pdfSha256": "42ffa6611c1252989d414d21c21ea5bd099a4e252bf93d72778d30cfec1ed9ee",
+        "page": 1,
+        "pages": 1,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\shopify-plans-order-summary-42ffa6611c-page-1.png",
+        "pngSha256": "0eb413d1a4080063ee6bd37e811adbbf9c280f22e14d0e03213c2be0a749d9c6",
+        "observation": "Previously observed in this thread: the synthetic Shopify browser download is a clear one-page Studio summary."
+      },
+      {
+        "pdf": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-container\\capacity\\custom-order-summary.pdf",
+        "pdfSha256": "9684b94e13739d2e5dee064f83c4f269ace6e649a6644bbc5e79a46e73e83167",
+        "page": 1,
+        "pages": 1,
+        "png": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\pdf018-previews\\custom-order-summary-9684b94e13-page-1.png",
+        "pngSha256": "47e9676f96806dce98c16e368efd686b12d9131ebe832f340051ae38e145ab83",
+        "observation": "Previously observed in this thread: the server custom heading, addresses and totals render clearly."
+      }
+    ],
+    "browserScreenshots": [
+      {
+        "file": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\browser\\wordpress-directory-editor.png",
+        "sha256": "4923c827d074c4dffbd5cbe25349bfd700ba16b26100c2aad5d65afd8e07c236",
+        "observation": "Chrome: custom HTML/CSS fields, preview status and template controls are legible. The headless embedded PDF surface is blank; actual downloaded PDF bytes are inspected separately."
+      },
+      {
+        "file": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\browser\\wordpress-directory-firefox-typography.png",
+        "sha256": "01d6c94a1cbd1eaafd7f981ece437242ac22c238d1991bed3baa02aa030b3efe",
+        "observation": "Firefox: the selected heading, font controls, block tools and download action are visible and legible."
+      },
+      {
+        "file": "C:\\dev\\workbench\\fullbleed-official\\target\\growth\\resume-20261204\\commerce-renderer-20261205\\ci018\\directory-candidate\\output\\browser\\wordpress-directory-webkit-mobile.png",
+        "sha256": "19a41b5bfc28cd6396d5a43f5a2bf205bc208cd014cf4b32529c4a569a05d3e1",
+        "observation": "WebKit mobile: generation and editing controls stack within the viewport; the fixed paper canvas scrolls within the editor."
+      }
+    ],
+    "baselineReview": "engine-baseline-approval.json",
+    "independentChecks": {
+      "manifests": [
+        "preview018-partial.json",
+        "preview018-final.json"
+      ],
+      "readers": [
+        "pypdf 6.1.1",
+        "PyMuPDF 1.26.5"
+      ],
+      "checks": "Nonempty extracted text, matching page counts and word bounds within the page (1 pt tolerance) across every page in these manifests."
+    },
+    "limitations": [
+      "Headless Chrome screenshot does not establish embedded PDF viewer painting; actual downloaded PDFs were inspected independently.",
+      "Mobile print canvas uses internal scrolling; no claim of a scaled mobile authoring canvas.",
+      "Synthetic fixture orders only; no general conformance or arbitrary-template claim."
+    ]
+  },
+  "windowsBaselineComparison": {
+    "documents": 181,
+    "identicalPdfBytes": 181,
+    "baselineEngine": "2.5.22",
+    "candidateEngine": "2.5.51"
+  },
+  "linuxToWindowsPdfComparison": {
+    "documents": 181,
+    "identicalPdfBytes": 181
+  },
+  "browserCheckCounts": [
+    29,
+    29,
+    29
+  ],
+  "upgradeCheckCounts": {
+    "hpos": 23,
+    "legacy": 23
+  },
+  "containerWorkload": {
+    "jobs": 24,
+    "stores": 4,
+    "peakConcurrentRenders": 2,
+    "memoryBytes": 536870912,
+    "cpuLimit": 0.5,
+    "httpHealthErrors": 0
+  },
+  "privateSmtp": {
+    "mailCount": 4,
+    "pendingEmailJobs": 0,
+    "syntheticOnly": true
+  },
+  "limits": [
+    "Synthetic stores and fixture documents only; not universal renderer parity or production capacity.",
+    "WordPress.org SVN publication remains pending its separate account credential.",
+    "No Shopify production deployment, live paid billing, fiscal-invoice compliance, or general PDF conformance claim.",
+    "TLS uses a private fixture CA; SMTP receipt uses a private Mailpit inbox and does not establish external deliverability.",
+    "The mobile print canvas scrolls within the editor; WebKit verification covers generation and download."
+  ]
+}
