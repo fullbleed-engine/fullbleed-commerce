@@ -1,30 +1,30 @@
 {
-  "checkedAt": "2026-10-14T22:11:46.196466+00:00",
+  "checkedAt": "2026-12-05T13:08:40.480324+00:00",
   "status": "Prepared for initial SVN publication. Hosting was approved October 9 after review of 0.1.5; directory publication is pending.",
-  "pluginVersion": "0.1.6",
-  "pluginZipSha256": "ca7013294add42156550cb9f000a20486a80889fe3e077f1edce7fd18d94198e",
+  "pluginVersion": "0.1.7",
+  "pluginZipSha256": "7d4dcfb890e040ceca5a2e74b704e9d9154d66eba2737b12052f6f72f2964dd6",
   "samplePdfSha256": "017f95805beb45dcdb71a937c865aeac21f488f15e35f446bfb51dbe59659d91",
   "samplePreviewSha256": "70188d599e57760bea93ce4f31e287c60bda8bea8db5e4ef0c84a5ab787dcff1",
-  "browser": "155.0.8059.40",
+  "browser": "157.0.8103.80",
   "capture": {
-    "checkedAt": "2026-10-14T22:11:21.935888+00:00",
-    "url": "http://127.0.0.1:9488",
-    "browser": "155.0.8059.40",
-    "pluginVersion": "0.1.6",
+    "checkedAt": "2026-12-05T13:06:46.483802+00:00",
+    "url": "https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/b7ec144588f1b96d029be7503679c81cb005f9d9/playground/blueprint.json",
+    "browser": "157.0.8103.80",
+    "pluginVersion": "0.1.7",
     "syntheticOnly": true,
     "checks": [
       "Disposable sample store opened",
-      "Local demo uses the verified release ZIP with mail and WordPress networking disabled",
+      "Temporary storage is active",
       "Only the free Studio design is enabled",
-      "Free preview version is 0.1.6",
+      "Free preview version is 0.1.7",
       "Actual PDF contains the fictional order and store total",
       "Repeated browser generation produces identical PDF bytes",
       "Editor icons load from local plugin assets without the CDN",
+      "Selected typography matches the canvas font, point size, weight and color",
       "Visual canvas loads all four bundled font faces",
       "Typography value and unit controls have usable width",
       "HTML and print CSS are editable",
-      "No browser JavaScript exceptions",
-      "Document generation and template editing make no off-site requests"
+      "No browser JavaScript exceptions"
     ],
     "assets": [
       {
@@ -39,13 +39,13 @@
       },
       {
         "file": "screenshot-2.png",
-        "bytes": 101227,
-        "sha256": "539edaee0698423d80d283f3aa6b170a5155625f7f8536803c5241d8b7b38ea3"
+        "bytes": 103094,
+        "sha256": "bda9c2c2785ee7b15eae91cd4b393f1b0da56eba6466655201b8ebd02b385de9"
       },
       {
         "file": "screenshot-3.png",
-        "bytes": 130292,
-        "sha256": "d330b51b446e6f8e7da29320b7419a36af7824e37af746ccc1aa6b9ff714d303"
+        "bytes": 130092,
+        "sha256": "bad98db6e32fb2ae533983820c776f8f5c2aa3c57df97bf02bafe4b3112107e1"
       }
     ],
     "pageErrors": [],
@@ -75,108 +75,38 @@
       "unitWidth": 44
     },
     "iconAssets": {
-      "href": "http://127.0.0.1:9488/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
+      "href": "https://wpsandbox.wordpress.net/scope:utng-dnnx-dqns/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
       "sameOrigin": true,
       "loaded": true
     },
     "iconResponses": [
       {
-        "url": "http://127.0.0.1:9488/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
+        "url": "https://wpsandbox.wordpress.net/scope:utng-dnnx-dqns/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.css",
         "status": 200
       },
       {
-        "url": "http://127.0.0.1:9488/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.woff2",
+        "url": "https://wpsandbox.wordpress.net/scope:utng-dnnx-dqns/wp-content/plugins/fullbleed-commerce/assets/generated/fonts/editor-icons.woff2",
         "status": 200
       }
     ],
     "blockedIconRequests": [],
     "candidateEditor": null,
     "captureMethod": "Native Playwright element screenshots. Candidate injection, if any, is recorded separately; captures with candidateEditor are not released-plugin evidence.",
-    "environment": "local disposable Playground",
-    "localVerification": {
-      "checkedAt": "2026-10-14T22:09:26.452Z",
-      "source": "Disposable local execution of public Blueprint with exact local candidate ZIP bytes",
-      "base": "http://127.0.0.1:9488",
-      "blueprintSha256": "ccf2bf803e941e26ee333fc92dae64b5728f4f20cada7a90d2cb92eb7ee8cdc1",
-      "archive": {
-        "plugin": "fullbleed-commerce",
-        "version": "0.1.6",
-        "filename": "fullbleed-commerce-0.1.6.zip",
-        "bytes": 3455299,
-        "sha256": "ca7013294add42156550cb9f000a20486a80889fe3e077f1edce7fd18d94198e",
-        "files": 43
-      },
-      "runtime": {
-        "wordpress": "7.1.3",
-        "woocommerce": "11.1.2",
-        "php": "8.3.33",
-        "orders": [
-          {
-            "id": 12,
-            "items": 2,
-            "status": "pending",
-            "paid": false,
-            "total": "282.00"
-          },
-          {
-            "id": 13,
-            "items": 32,
-            "status": "pending",
-            "paid": false,
-            "total": "4332.00"
-          }
-        ],
-        "hpos": true,
-        "mailSuppressed": true,
-        "externalRequestBlocked": true,
-        "cronDisabled": true,
-        "trackingDisabled": true,
-        "avatarsDisabled": true,
-        "freePluginActive": true,
-        "proPluginActive": false
-      },
-      "checks": [
-        {
-          "name": "exact candidate plugin archive installed",
-          "passed": true
-        },
-        {
-          "name": "two synthetic unpaid orders with short and long item lists",
-          "passed": true
-        },
-        {
-          "name": "sample platform totals retained",
-          "passed": true
-        },
-        {
-          "name": "HPOS order storage enabled",
-          "passed": true
-        },
-        {
-          "name": "actual WordPress mail call short-circuited before transport",
-          "passed": true
-        },
-        {
-          "name": "WordPress external request blocked",
-          "passed": true
-        },
-        {
-          "name": "cron and WooCommerce tracking disabled",
-          "passed": true
-        },
-        {
-          "name": "WordPress avatar requests disabled in the sample store",
-          "passed": true
-        }
-      ]
-    },
-    "externalRequests": []
+    "environment": "public temporary Playground",
+    "localVerification": null,
+    "externalRequests": [],
+    "selectedTypography": {
+      "family": "DM Serif Display",
+      "size": 43,
+      "weight": "400",
+      "color": "rgb(32, 58, 50)"
+    }
   },
   "assets": [
     {
       "file": "banner-1544x500.png",
-      "bytes": 134368,
-      "sha256": "079d185504329715556e513e6a161e78c8e2e68f2d15be784d5ac00ab2141772",
+      "bytes": 134365,
+      "sha256": "10386ffebf8e3537b7d880e9ff7481afef6b218d6f574e1c04c33abae44baac0",
       "dimensions": [
         1544,
         500
@@ -184,8 +114,8 @@
     },
     {
       "file": "banner-772x250.png",
-      "bytes": 51237,
-      "sha256": "7021b0571f9dfea213d7e82446be8762ae06724e3f43253299853f6b3b73f0ac",
+      "bytes": 51233,
+      "sha256": "05c394a172c7564444e0de990fc3afb569f214370cdd049017a043351a55c0e9",
       "dimensions": [
         772,
         250
@@ -194,7 +124,7 @@
     {
       "file": "blueprints/blueprint.json",
       "bytes": 6964,
-      "sha256": "ccf2bf803e941e26ee333fc92dae64b5728f4f20cada7a90d2cb92eb7ee8cdc1"
+      "sha256": "b23bddbb8256af329e7f7751ccb4b74b3222ccfd349a89b4eb0a86a29c85225a"
     },
     {
       "file": "icon-128x128.png",
@@ -230,8 +160,8 @@
     },
     {
       "file": "screenshot-2.png",
-      "bytes": 101227,
-      "sha256": "539edaee0698423d80d283f3aa6b170a5155625f7f8536803c5241d8b7b38ea3",
+      "bytes": 103094,
+      "sha256": "bda9c2c2785ee7b15eae91cd4b393f1b0da56eba6466655201b8ebd02b385de9",
       "dimensions": [
         1350,
         921
@@ -239,8 +169,8 @@
     },
     {
       "file": "screenshot-3.png",
-      "bytes": 130292,
-      "sha256": "d330b51b446e6f8e7da29320b7419a36af7824e37af746ccc1aa6b9ff714d303",
+      "bytes": 130092,
+      "sha256": "bad98db6e32fb2ae533983820c776f8f5c2aa3c57df97bf02bafe4b3112107e1",
       "dimensions": [
         1350,
         868
@@ -256,7 +186,7 @@
       ]
     }
   ],
-  "readmeSha256": "eadb9f834f821a46ff8651fe48bbd6eef51d98e0626333d88b8fbba0608b239d",
+  "readmeSha256": "3b1fe9079b44a396dbe8aef9b497dc6e278cd998d77cfee2a0089e008bca30c8",
   "blueprintMatchesPublicDemoSource": true,
   "claims": [
     "Only free plugin features are shown.",

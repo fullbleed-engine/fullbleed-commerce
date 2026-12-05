@@ -5,7 +5,7 @@ Tags: pdf, woocommerce, packing slips, order documents
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,12 @@ The ZIP includes a source/ directory with src/admin.js, src/browser-worker.js, t
 4. Actual one-page order summary from the free Studio design, with embedded fonts and WooCommerce's original totals. All names, addresses and order data are fictional.
 
 == Changelog ==
+
+= 0.1.7 =
+* Show the selected element's actual font, point size, weight and color in the visual editor, including styles inherited from template CSS.
+* Preserve original print CSS when selecting elements. Undo, redo and clearing visual overrides restore the underlying typography.
+* Keep element selection working after switching between Visual and HTML / CSS editing.
+* Keep the Fullbleed 2.5.22 renderer, saved templates and compatible Pro 0.1.2 add-on.
 
 = 0.1.6 =
 * Update the bundled Fullbleed engine to 2.5.22. Custom numbered sections now restart their step counters correctly when a new section begins.
