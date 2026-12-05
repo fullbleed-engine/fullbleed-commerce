@@ -98,6 +98,9 @@ jobs:
           FULLBLEED_TEST_URL: http://127.0.0.1:8888
           FULLBLEED_TEST_LABEL: wordpress-directory
         run: |
+          # Plugin Check can leave the inspected plugin deactivated.
+          wp-env run cli wp plugin activate fullbleed-commerce
+          wp-env run cli wp plugin is-active fullbleed-commerce
           wp-env run cli wp option update woocommerce_custom_orders_table_enabled yes
           wp-env run cli wp eval-file wp-content/fullbleed-test-seed.php
           wp-env run cli wp core version > target/directory-runtime.txt
