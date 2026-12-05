@@ -9,7 +9,7 @@ import { starterTemplate } from '../src/documents.js';
 import { renderOrder } from '../src/node.js';
 import { pluginMetadata } from './plugin-metadata.mjs';
 
-const oldVersion = '0.1.6';
+const oldVersion = '0.1.7';
 const version = JSON.parse(await readFile('package.json', 'utf8')).version;
 assert.notEqual(version, oldVersion, 'The candidate must have a new version.');
 const hpos = process.argv.includes('--hpos');
@@ -20,7 +20,7 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const checks = [];
 const check = (name, result) => { assert.ok(result, name); checks.push({ name, passed: true }); console.log(`${name}: passed`); };
 const previous = [
-  { name: 'fullbleed-commerce', version: oldVersion, sha256: 'ca7013294add42156550cb9f000a20486a80889fe3e077f1edce7fd18d94198e' },
+  { name: 'fullbleed-commerce', version: oldVersion, sha256: '7d4dcfb890e040ceca5a2e74b704e9d9154d66eba2737b12052f6f72f2964dd6' },
   { name: 'fullbleed-commerce-pro', version: '0.1.2', sha256: 'a626c050651a68fa7e4917b3bb8ac2bb3bdcdb4db9d984fec8e0f2b3a14b20ec' },
 ];
 const candidates = await Promise.all(previous.map(entry => pluginMetadata(entry.name)));

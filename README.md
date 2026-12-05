@@ -31,9 +31,9 @@ template to keep it. The [walkthrough](https://docs.fullbleed.dev/guides/woocomm
 includes an actual sample PDF and explains the automated workflows.
 
 Download the free plugin from the
-[WooCommerce preview release](https://github.com/fullbleed-engine/fullbleed-commerce/releases/tag/v0.1.7).
+[WooCommerce preview release](https://github.com/fullbleed-engine/fullbleed-commerce/releases/tag/v0.1.8).
 Use a staging store. Install WooCommerce, then upload
-`fullbleed-commerce-0.1.7.zip` in WordPress Plugins. Open
+`fullbleed-commerce-0.1.8.zip` in WordPress Plugins. Open
 **WooCommerce → Fullbleed documents**, enter a numeric order ID, and generate a
 PDF. An order edit screen also has a **Create Fullbleed PDF** link.
 
@@ -61,6 +61,11 @@ settings are retained. An enabled automation remains enabled after an upgrade;
 check its connection and one synthetic order before returning to normal use.
 The [release verification](docs/verification.md) records the upgrade checks and
 which configurations were exercised. The preview still has no automatic updater.
+
+Version 0.1.8 updates the bundled renderer to Fullbleed 2.5.51 through Node
+0.9.6. The saved-template format and Pro 0.1.2 are unchanged. The retained
+181-document comparison is byte-for-byte identical to the previous renderer;
+review your own PDF preview after updating because other templates can differ.
 
 Version 0.1.7 makes the visual typography controls reflect the selected element's
 actual CSS, including inherited fonts and point sizes. Undo, redo and clearing an
@@ -186,8 +191,8 @@ using WordPress Playground. Its pinned file-locking dependency needs a local
 build on Node 26 when no matching prebuilt binary is available (Python, make
 and a C++ compiler on Linux). This is development tooling, not a dependency
 added to the Fullbleed engine or the distributed WordPress plugin.
-The rendering integration uses the published Fullbleed Node 0.4.1 package,
-containing engine 2.5.22, pinned to its npm version and lockfile integrity.
+The rendering integration uses the published Fullbleed Node 0.9.6 package,
+containing engine 2.5.51, pinned to its npm version and lockfile integrity.
 Server rendering requires a normal Node host that permits child processes.
 The existing admission limits cover child lifetime, including cancellation and
 failure cleanup. Each request pays for a new process and WASM startup; this is
