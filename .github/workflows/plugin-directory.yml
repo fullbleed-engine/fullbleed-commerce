@@ -22,6 +22,12 @@ on:
       - 'fixtures/pagination-*.json'
       - 'shopify/**'
       - 'pro/**'
+      - 'automation/**'
+      - 'tools/check-automation.mjs'
+      - 'tools/check-customer-downloads.mjs'
+      - 'tools/check-playground.mjs'
+      - 'tools/check-renderer-deployment.mjs'
+      - 'tools/renderer-fixture/**'
       - 'tools/browser_runtime.py'
       - 'tools/browser-requirements.txt'
       - 'tools/seed-wordpress.php'
@@ -48,6 +54,12 @@ on:
       - 'fixtures/pagination-*.json'
       - 'shopify/**'
       - 'pro/**'
+      - 'automation/**'
+      - 'tools/check-automation.mjs'
+      - 'tools/check-customer-downloads.mjs'
+      - 'tools/check-playground.mjs'
+      - 'tools/check-renderer-deployment.mjs'
+      - 'tools/renderer-fixture/**'
       - 'tools/browser_runtime.py'
       - 'tools/browser-requirements.txt'
       - 'tools/seed-wordpress.php'
@@ -230,6 +242,18 @@ jobs:
           node tools/check-playground-prebuilt.mjs
           node tools/check-upgrade.mjs --hpos
           node tools/check-upgrade.mjs
+      - name: Verify the public demo and Pro document workflows
+        run: |
+          node tools/check-playground.mjs
+          node tools/check-automation.mjs --hpos
+          node tools/check-automation.mjs
+          node tools/check-customer-downloads.mjs --hpos --packages
+          node tools/check-customer-downloads.mjs --packages
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.10.0
+      - name: Verify packaged WooCommerce automation over real TLS
+        run: node tools/check-renderer-deployment.mjs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         if: always()
         with:
@@ -242,5 +266,8 @@ jobs:
             target/directory-node-tests.tap
             output/wordpress/verification.json
             output/upgrade/
+            output/playground/local-verification.json
+            output/automation/
+            output/renderer-deployment/
             wordpress/fullbleed-commerce/assets/generated/build.json
           retention-days: 14
