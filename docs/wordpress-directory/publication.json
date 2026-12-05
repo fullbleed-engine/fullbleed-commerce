@@ -1,6 +1,6 @@
 {
   "plugin": "fullbleed-commerce",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "approval": {
     "date": "2026-10-09",
     "reviewedVersion": "0.1.5",
@@ -8,13 +8,13 @@
     "repository": "https://plugins.svn.wordpress.org/fullbleed-commerce/"
   },
   "archive": {
-    "url": "https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.7/fullbleed-commerce-0.1.7.zip",
-    "bytes": 3458234,
-    "sha256": "7d4dcfb890e040ceca5a2e74b704e9d9154d66eba2737b12052f6f72f2964dd6"
+    "url": "https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.8/fullbleed-commerce-0.1.8.zip",
+    "bytes": 3579256,
+    "sha256": "05c985dd953db8345d15da3304a2009358287327be4db651a74751c98b66f0e2"
   },
   "verification": {
-    "url": "https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.7/release-verification.json",
-    "sha256": "b7b99e471753b30ccb7637ca56c1d2056ffe263898b49238af3669f64875de44"
+    "url": "https://github.com/fullbleed-engine/fullbleed-commerce/releases/download/v0.1.8/release-verification.json",
+    "sha256": "f7c5c753b287f757a9e8811350fcfce3f9bdf326b572912bbf4420196ddda6d8"
   },
-  "sourceCommit": "b7ec144588f1b96d029be7503679c81cb005f9d9"
+  "sourceCommit": "81e3c9a9f79fe52d3db82577df9c0ec7cfa4b448"
 }

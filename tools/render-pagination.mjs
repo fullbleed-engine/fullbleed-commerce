@@ -76,10 +76,11 @@ const saved = JSON.parse(await readFile('fixtures/pagination-saved-template.json
 record('start', 'saved-011.pdf', { items: 32, mode: 'saved', previewDpi: 0 });
 const unchanged = await render(orderFor(32), { template: saved.template });
 const expectedSha256 = saved.expectedPdfByEngine[engineVersion];
-assert.ok(expectedSha256, 'Review the saved-template output before adding an engine baseline.');
-const savedTemplate = { file: 'saved-011.pdf', engineVersion, sha256: createHash('sha256').update(unchanged.pdf).digest('hex'), expectedSha256 };
+const savedTemplate = { file: 'saved-011.pdf', engineVersion, sha256: createHash('sha256').update(unchanged.pdf).digest('hex'), expectedSha256: expectedSha256 ?? null };
 await writeFile(`${out}/${savedTemplate.file}`, unchanged.pdf);
-assert.equal(savedTemplate.sha256, savedTemplate.expectedSha256, 'Existing saved template PDF changed.');
 record('retained', savedTemplate.file, { pages: unchanged.pages, sha256: savedTemplate.sha256 });
 await writeFile(`${out}/rendered.json`, JSON.stringify({ schema: 'fullbleed.commerce-pagination.v1', checkedAt: new Date().toISOString(), documents, savedTemplate }, null, 2) + '\n');
+// Retain the unapproved output for inspection, while keeping the release gate closed.
+assert.ok(expectedSha256, 'Review the saved-template output before adding an engine baseline.');
+assert.equal(savedTemplate.sha256, savedTemplate.expectedSha256, 'Existing saved template PDF changed.');
 record('complete', null, { documents: documents.length + 1 });

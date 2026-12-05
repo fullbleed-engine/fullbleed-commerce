@@ -15,6 +15,19 @@ on:
       - 'tools/check-wordpress.py'
       - 'tools/check-upgrade.mjs'
       - 'tools/check-playground-prebuilt.mjs'
+      - 'tools/render-pagination.mjs'
+      - 'tools/check-pagination.py'
+      - 'tools/render-template-counters.mjs'
+      - 'tools/check-template-counters.py'
+      - 'fixtures/pagination-*.json'
+      - 'shopify/**'
+      - 'pro/**'
+      - 'automation/**'
+      - 'tools/check-automation.mjs'
+      - 'tools/check-customer-downloads.mjs'
+      - 'tools/check-playground.mjs'
+      - 'tools/check-renderer-deployment.mjs'
+      - 'tools/renderer-fixture/**'
       - 'tools/browser_runtime.py'
       - 'tools/browser-requirements.txt'
       - 'tools/seed-wordpress.php'
@@ -34,6 +47,19 @@ on:
       - 'tools/check-wordpress.py'
       - 'tools/check-upgrade.mjs'
       - 'tools/check-playground-prebuilt.mjs'
+      - 'tools/render-pagination.mjs'
+      - 'tools/check-pagination.py'
+      - 'tools/render-template-counters.mjs'
+      - 'tools/check-template-counters.py'
+      - 'fixtures/pagination-*.json'
+      - 'shopify/**'
+      - 'pro/**'
+      - 'automation/**'
+      - 'tools/check-automation.mjs'
+      - 'tools/check-customer-downloads.mjs'
+      - 'tools/check-playground.mjs'
+      - 'tools/check-renderer-deployment.mjs'
+      - 'tools/renderer-fixture/**'
       - 'tools/browser_runtime.py'
       - 'tools/browser-requirements.txt'
       - 'tools/seed-wordpress.php'
@@ -46,6 +72,104 @@ concurrency:
   group: plugin-directory-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  pagination:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      npm_config_ignore_scripts: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.10.0
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: npm ci --ignore-scripts
+      - run: |
+          python -m pip install --only-binary=:all: pypdf==6.1.1
+      - name: Check order pagination and saved templates
+        run: |
+          node --report-on-fatalerror --report-uncaught-exception --report-exclude-env --report-exclude-network --report-directory=output/pagination tools/render-pagination.mjs
+          python tools/check-pagination.py
+      - name: Check custom numbered sections
+        run: |
+          node tools/render-template-counters.mjs
+          python tools/check-template-counters.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: always()
+        with:
+          name: directory-pagination
+          path: |
+            output/pagination/
+            output/template-counters/
+          retention-days: 14
+  server-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      npm_config_ignore_scripts: 'true'
+      OPT_OUT_INSTRUMENTATION: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.10.0
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            shopify/app/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts
+        working-directory: shopify/app
+      - name: Check the shared server renderer and app lifecycle
+        run: node tools/check-shopify.mjs
+      - run: |
+          python -m pip install --only-binary=:all: -r tools/browser-requirements.txt
+      - run: python -m playwright install --with-deps chrome
+      - name: Check synthetic authenticated plans and PDF downloads
+        run: |
+          node tools/serve-plans-fixture.mjs > /tmp/fullbleed-plans.log 2>&1 &
+          fixture_pid=$!
+          trap 'kill "$fixture_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if rg -q 'Synthetic plans browser fixture ready' /tmp/fullbleed-plans.log; then break; fi
+            if ! kill -0 "$fixture_pid" 2>/dev/null; then cat /tmp/fullbleed-plans.log; exit 1; fi
+            sleep 1
+          done
+          python tools/check-plans-browser.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: always()
+        with:
+          name: directory-server-runtime
+          path: |
+            output/browser/shopify-plans-*
+            output/shopify/
+          retention-days: 14
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      npm_config_ignore_scripts: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.10.0
+      - name: Build the container from published packages
+        run: docker build -f shopify/app/Dockerfile -t fullbleed-commerce:check .
+      - name: Check container recovery and rendering under resource limits
+        run: node tools/check-container.mjs
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: always()
+        with:
+          name: directory-container
+          path: output/container/
+          retention-days: 14
   plugin-check:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -118,6 +242,18 @@ jobs:
           node tools/check-playground-prebuilt.mjs
           node tools/check-upgrade.mjs --hpos
           node tools/check-upgrade.mjs
+      - name: Verify the public demo and Pro document workflows
+        run: |
+          node tools/check-playground.mjs
+          node tools/check-automation.mjs --hpos
+          node tools/check-automation.mjs
+          node tools/check-customer-downloads.mjs --hpos --packages
+          node tools/check-customer-downloads.mjs --packages
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.10.0
+      - name: Verify packaged WooCommerce automation over real TLS
+        run: node tools/check-renderer-deployment.mjs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         if: always()
         with:
@@ -130,5 +266,8 @@ jobs:
             target/directory-node-tests.tap
             output/wordpress/verification.json
             output/upgrade/
+            output/playground/local-verification.json
+            output/automation/
+            output/renderer-deployment/
             wordpress/fullbleed-commerce/assets/generated/build.json
           retention-days: 14

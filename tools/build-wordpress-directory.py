@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / '.wordpress-org'
 DOCS = ROOT / 'docs/wordpress-directory'
-EXPECTED_ZIP = '7d4dcfb890e040ceca5a2e74b704e9d9154d66eba2737b12052f6f72f2964dd6'
+EXPECTED_ZIP = '05c985dd953db8345d15da3304a2009358287327be4db651a74751c98b66f0e2'
 EXPECTED_SAMPLE = '017f95805beb45dcdb71a937c865aeac21f488f15e35f446bfb51dbe59659d91'
 EXPECTED_PREVIEW = '70188d599e57760bea93ce4f31e287c60bda8bea8db5e4ef0c84a5ab787dcff1'
 parser = argparse.ArgumentParser(description=__doc__)
@@ -43,7 +43,7 @@ assert sha256(args.plugin_zip.read_bytes()).hexdigest() == EXPECTED_ZIP
 assert sha256((args.captures / 'sample-order.pdf').read_bytes()).hexdigest() == EXPECTED_SAMPLE
 assert sha256(args.sample_preview.read_bytes()).hexdigest() == EXPECTED_PREVIEW
 capture = json.loads((args.captures / 'capture-verification.json').read_text(encoding='utf-8'))
-assert capture['pluginVersion'] == '0.1.7' and capture['syntheticOnly'] and not capture['pageErrors']
+assert capture['pluginVersion'] == '0.1.8' and capture['syntheticOnly'] and not capture['pageErrors']
 assert not capture.get('candidateEditor'), 'Publish directory images only from the released plugin.'
 assert capture.get('selectedTypography'), 'Capture and verify the released typography controls.'
 assert capture['iconAssets']['loaded'] and capture['iconAssets']['sameOrigin'] and not capture['blockedIconRequests']
@@ -110,6 +110,6 @@ for path in sorted(ASSETS.rglob('*')):
             assert list(item['dimensions']) == [int(v) for v in path.stem.split('-')[-1].split('x')]
         assert item['bytes'] < (4 if path.name.startswith('banner') else 1 if path.name.startswith('icon') else 10) * 1024 * 1024
     assets.append(item)
-manifest = {'checkedAt': datetime.now(timezone.utc).isoformat(), 'status': 'Prepared for initial SVN publication. Hosting was approved October 9 after review of 0.1.5; directory publication is pending.', 'pluginVersion': '0.1.7', 'pluginZipSha256': EXPECTED_ZIP, 'samplePdfSha256': EXPECTED_SAMPLE, 'samplePreviewSha256': sha256(args.sample_preview.read_bytes()).hexdigest(), 'browser': browser_version, 'capture': capture, 'assets': assets, 'readmeSha256': sha256((DOCS / 'readme.txt').read_bytes()).hexdigest(), 'blueprintMatchesPublicDemoSource': blueprint.read_bytes() == (ROOT / 'playground/blueprint.json').read_bytes(), 'claims': ['Only free plugin features are shown.', 'Order summary is not represented as a fiscal invoice.', 'Screenshots contain fictional sample-store data.', 'No changes to released plugin ZIP bytes.']}
+manifest = {'checkedAt': datetime.now(timezone.utc).isoformat(), 'status': 'Prepared for initial SVN publication. Hosting was approved October 9 after review of 0.1.5; directory publication is pending.', 'pluginVersion': '0.1.8', 'pluginZipSha256': EXPECTED_ZIP, 'samplePdfSha256': EXPECTED_SAMPLE, 'samplePreviewSha256': sha256(args.sample_preview.read_bytes()).hexdigest(), 'browser': browser_version, 'capture': capture, 'assets': assets, 'readmeSha256': sha256((DOCS / 'readme.txt').read_bytes()).hexdigest(), 'blueprintMatchesPublicDemoSource': blueprint.read_bytes() == (ROOT / 'playground/blueprint.json').read_bytes(), 'claims': ['Only free plugin features are shown.', 'Order summary is not represented as a fiscal invoice.', 'Screenshots contain fictional sample-store data.', 'No changes to released plugin ZIP bytes.']}
 (DOCS / 'verification.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
 print(json.dumps({'assets': len(assets), 'browser': browser_version, 'output': str(ASSETS)}, indent=2))
