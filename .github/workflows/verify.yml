@@ -148,6 +148,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - &public-image-cache
+        name: Use the public image cache on this disposable Docker runner
+        run: |
+          # The shared Hub endpoint sometimes returns 401/429 before a test
+          # starts. Keep Docker Hub as the fallback and preserve image pins.
+          config=/etc/docker/daemon.json
+          if sudo test -f "$config"; then
+            sudo cat "$config"
+          else
+            printf '{}\n'
+          fi | jq '.["registry-mirrors"] = (["https://mirror.gcr.io"] + (.["registry-mirrors"] // []) | unique)' > "$RUNNER_TEMP/daemon.json"
+          sudo dockerd --validate --config-file "$RUNNER_TEMP/daemon.json"
+          sudo install -D -m 600 "$RUNNER_TEMP/daemon.json" "$config"
+          sudo systemctl restart docker
+          docker info --format '{{json .RegistryConfig.Mirrors}}'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@v6
         with:
@@ -163,6 +178,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - *public-image-cache
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@v6
         with:
