@@ -47,6 +47,7 @@ def settle_navigation(page, action):
         events: window.fullbleedNavigation, elapsed: performance.now(),
         navigation: performance.getEntriesByType('navigation')[0]?.type,
         supportsActiveTransition: 'activeViewTransition' in document,
+        menuTransitions: Boolean(document.getElementById('wp-view-transitions-admin-inline-css')),
         visibility: document.visibilityState
     })""")})
 
@@ -133,6 +134,13 @@ with sync_playwright() as pw:
         expect(enabled).not_to_be_checked()
         check('administrator can disable alerts without editing renderer settings', admin.get_by_text('Failure alert settings saved.', exact=True).is_visible() and admin.locator('#fb-renderer-url').input_value() == 'https://renderer.example.test')
         compare_reading_settings(admin)
+        automation = [row for row in transitions if row['action'].startswith('alerts-')]
+        core = [row for row in transitions if row['action'].startswith('core-')]
+        check('automation saves use ordinary navigation', len(automation) >= 4 and all(
+            not row['menuTransitions'] and not any(event['transition'] for event in row['events'])
+            for row in automation))
+        check('WordPress Reading settings keep their menu transition styles',
+              len(core) == 3 and all(row['menuTransitions'] for row in core))
         check('alert settings have no JavaScript errors', not errors)
         evidence = [{'file': path.as_posix(), 'sha256': sha256(path.read_bytes()).hexdigest()} for path in [out / f'{label}-desktop.png', out / f'{label}-mobile.png']]
         (out / f'{label}-verification.json').write_text(json.dumps({'checkedAt': datetime.now(timezone.utc).isoformat(), **browser_metadata(browser), 'store': base, 'checks': checks, 'pageErrors': errors, 'transitions': transitions, 'navigations': navigations, 'evidence': evidence, 'scope': 'Synthetic administrator settings only. WP-Cron is disabled in this fixture; no email is sent by browser actions.'}, indent=2), encoding='utf-8')

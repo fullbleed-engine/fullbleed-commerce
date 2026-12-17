@@ -43,10 +43,23 @@ The [disposable store comparison](https://github.com/fullbleed-engine/fullbleed-
 exercised two real alert saves and an unchanged core Reading settings save.
 Chrome 159.0.8154.107 and WebKit 26.6 emitted incoming transitions for all
 three redirects. Firefox 155.0 emitted none. All 11 checks passed on each
-browser. The store tests leave transitions enabled and record every page error.
+browser. That run left transitions enabled and recorded every page error.
 
 If the store check fails, open the administrator failure trace and compare
 the redirect, blocking assets, first reveal and next navigation with the
 core control. A slow incoming page can fail before a reload is attempted.
 Waiting for the transition to settle protects the next interaction. It
 cannot recover a transition the browser has already aborted.
+
+## Automation settings
+
+The [Chrome 159 run](https://github.com/fullbleed-engine/fullbleed-commerce/actions/runs/50130837084/job/154577403245)
+recorded the error again when disabling alerts. The saved page received
+`pagereveal` after 12.48 seconds without an incoming transition. The earlier
+enable action and the Reading settings control both received transitions.
+All three pages had WordPress’s admin transition style.
+
+Fullbleed Pro now [dequeues that style](https://github.com/WordPress/wordpress-develop/blob/7.2/src/wp-includes/view-transitions.php#L10-L21)
+only on its automation settings screen. The form still submits a POST and
+redirects back to the saved settings. The browser test checks both saves,
+checks that Reading settings still load the style and records all page errors.
