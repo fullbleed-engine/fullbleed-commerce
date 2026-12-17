@@ -12,6 +12,10 @@ update_option( 'woocommerce_currency', 'USD' );
 update_option( 'woocommerce_coming_soon', 'no' );
 update_option( 'woocommerce_store_pages_only', 'no' );
 update_option( 'woocommerce_onboarding_profile', array( 'completed' => true ) );
+// This synthetic store has already finished setup. WooCommerce also sets a
+// 30-second activation redirect that can send the first admin login to its
+// Home screen and interrupt a pending notes request when the test moves on.
+delete_transient( '_wc_activation_redirect' );
 wp_set_password( 'fullbleed-local-test', 1 );
 foreach ( array( 'editor', 'subscriber', 'shop_manager' ) as $role ) {
     $id = wp_create_user( 'fb-' . $role, 'fullbleed-local-test', 'fb-' . $role . '@example.test' );

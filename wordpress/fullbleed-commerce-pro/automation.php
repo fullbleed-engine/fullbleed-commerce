@@ -19,7 +19,13 @@ function connected( $config ) {
 }
 
 add_action( 'admin_menu', function () {
-    add_submenu_page( 'woocommerce', 'Fullbleed automation', 'Fullbleed automation', 'manage_woocommerce', 'fullbleed-automation', __NAMESPACE__ . '\page' );
+    $screen = add_submenu_page( 'woocommerce', 'Fullbleed automation', 'Fullbleed automation', 'manage_woocommerce', 'fullbleed-automation', __NAMESPACE__ . '\page' );
+    if ( ! $screen ) return;
+    // A slow settings redirect can outlast Chrome's cross-document transition.
+    // Keep the normal POST and redirect, without animating this screen's menu.
+    add_action( 'admin_enqueue_scripts', function ( $hook ) use ( $screen ) {
+        if ( $screen === $hook ) wp_dequeue_style( 'wp-view-transitions-admin' );
+    }, 20 );
 } );
 add_action( 'admin_post_fullbleed_automation_save', __NAMESPACE__ . '\save' );
 add_action( 'admin_post_fullbleed_automation_test', __NAMESPACE__ . '\test_connection' );

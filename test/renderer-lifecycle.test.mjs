@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { ChildProcess } from 'node:child_process';
+import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { createRenderer } from '../automation/renderer.js';
 import { renderOrder } from '../src/node.js';
@@ -24,7 +25,7 @@ function request(document = order, { site = sites[0], signal } = {}) {
 
 // Observe real render children. The observer neither replaces the renderer nor
 // pretends a process has exited; failure tests deliberately kill an actual child.
-function observeProcesses(t, onCreate = () => {}) {
+function observeProcesses(t, onCreate = () => {}, { firstPreload } = {}) {
   const original = ChildProcess.prototype.spawn;
   const active = new Set();
   const created = [];
@@ -37,6 +38,7 @@ function observeProcesses(t, onCreate = () => {}) {
     peak = Math.max(peak, active.size);
     this.once('exit', () => active.delete(this));
     this.once('close', () => active.delete(this));
+    if (firstPreload && created.length === 1) options.args.splice(1, 0, '--require', firstPreload);
     const result = original.call(this, options);
     onCreate(this, created.length);
     return result;
@@ -158,6 +160,21 @@ test('a killed automation child returns a safe failure and releases capacity for
   const recovered = await render(request(order, { site: sites[1] }));
   assert.equal(recovered.status, 200);
   assert.equal(Buffer.from(await recovered.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+  children.stopped(2);
+  assert.equal(children.peak, 1);
+});
+
+test('an abnormal worker exit invalidates the PDF and preview before Shopify capacity is reused', { timeout: 20000 }, async t => {
+  const limit = createRenderLimit({ maxTotal: 1 });
+  const children = observeProcesses(t, undefined, {
+    firstPreload: join(import.meta.dirname, 'fixtures', 'worker-exit.cjs'),
+  });
+  const render = () => renderOrder(order, { previewDpi: 72 });
+  await assert.rejects(limit(sites[0], render), { code: 'WORKER_FAILED', message: /code 17\b/ });
+  children.stopped(1);
+  const result = await limit(sites[1], render);
+  assert.equal(result.pdf.subarray(0, 5).toString(), '%PDF-');
+  assert.equal(result.previews[0].subarray(1, 4).toString(), 'PNG');
   children.stopped(2);
   assert.equal(children.peak, 1);
 });
