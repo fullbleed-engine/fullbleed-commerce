@@ -93,8 +93,14 @@ GDB only to the production parent would not capture a render child's stack.
 Reproducing the original package also requires its recorded source checkout;
 selecting Node 24.21.0 alone does not restore the old Fullbleed package.
 
-`progress.jsonl` records a synchronous start and retained-result entry for each
-fixture, including item count, preview setting, memory use and elapsed time.
+`progress.jsonl` records a synchronous `start` before each render and a
+`retained` event once the PDF and any preview have been written. If the
+renderer rejects, the runner writes `failed` with the same fixture details
+and a bounded error code, then stops. For `PROCESS_FAILED`, check `signal`
+and `exitCode` for the child process. An unavailable value is `null`. A
+numeric status alone does not identify a signal. The journal omits error
+messages, stacks and order contents. If the runner itself dies or a file
+write fails, `start` can still be the last event.
 `runtime.json` records Node/V8 versions, the lockfile hash and bundled engine
 manifest. A missing final `complete` event is a failed run. `verification.json`
 includes exit status, timeout status, last complete breadcrumb, independent

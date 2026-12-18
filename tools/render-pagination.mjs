@@ -8,6 +8,7 @@ import { version, engineVersion, renderPdf } from 'fullbleed';
 import { renderOrder } from '../src/node.js';
 import { starterTemplate, buildDocument } from '../src/documents.js';
 import { designs } from '../pro/designs.js';
+import { recordRender } from './pagination-journal.mjs';
 
 const out = process.argv[2] || 'output/pagination';
 // GDB must observe the process that owns the WASM worker. This opt-in path is
@@ -57,8 +58,9 @@ for (const [name, design] of Object.entries({ studio: undefined, ...designs })) 
         if (mode === 'starter') options.template = starterTemplate(options);
         const previewDpi = count === 32 ? 72 : 0;
         const stem = `${name}-${paper}-${mode}-${count}`;
-        record('start', `${stem}.pdf`, { design: name, paper, mode, items: count, previewDpi });
-        const result = await render(order, { ...options, previewDpi });
+        const result = await recordRender(record, `${stem}.pdf`,
+          { design: name, paper, mode, items: count, previewDpi },
+          () => render(order, { ...options, previewDpi }));
         assert.equal(result.missingGlyphs, 0);
         await writeFile(`${out}/${stem}.pdf`, result.pdf);
         if (result.previews.length) await writeFile(`${out}/${stem}-last.png`, result.previews.at(-1));
@@ -73,8 +75,9 @@ for (const [name, design] of Object.entries({ studio: undefined, ...designs })) 
 // pagination differs from the new defaults. Retain the historical hash and a
 // separately reviewed baseline for each engine's PDF/font serialization.
 const saved = JSON.parse(await readFile('fixtures/pagination-saved-template.json', 'utf8'));
-record('start', 'saved-011.pdf', { items: 32, mode: 'saved', previewDpi: 0 });
-const unchanged = await render(orderFor(32), { template: saved.template });
+const unchanged = await recordRender(record, 'saved-011.pdf',
+  { items: 32, mode: 'saved', previewDpi: 0 },
+  () => render(orderFor(32), { template: saved.template }));
 const expectedSha256 = saved.expectedPdfByEngine[engineVersion];
 const savedTemplate = { file: 'saved-011.pdf', engineVersion, sha256: createHash('sha256').update(unchanged.pdf).digest('hex'), expectedSha256: expectedSha256 ?? null };
 await writeFile(`${out}/${savedTemplate.file}`, unchanged.pdf);
