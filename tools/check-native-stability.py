@@ -71,6 +71,7 @@ def main():
                                                    *root.glob('src/*.js'), *root.glob('pro/*.js'),
                                                    *root.glob('fixtures/*.json'),
                                                    root / 'tools/render-pagination.mjs',
+                                                   root / 'tools/pagination-journal.mjs',
                                                    root / 'tools/check-pagination.py',
                                                    root / 'tools/check-native-stability.py',
                                                    root / 'tools/capture-native.gdb'])},
