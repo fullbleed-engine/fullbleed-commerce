@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { createRenderer } from '../automation/renderer.js';
 import { renderOrder } from '../src/node.js';
+import { recordRender } from '../tools/pagination-journal.mjs';
 import { createRenderLimit } from '../shopify/render-limit.js';
 
 const order = JSON.parse(readFileSync('fixtures/order.json', 'utf8'));
@@ -170,7 +171,18 @@ test('an abnormal worker exit invalidates the PDF and preview before Shopify cap
     firstPreload: join(import.meta.dirname, 'fixtures', 'worker-exit.cjs'),
   });
   const render = () => renderOrder(order, { previewDpi: 72 });
-  await assert.rejects(limit(sites[0], render), { code: 'WORKER_FAILED', message: /code 17\b/ });
+  const events = [];
+  await assert.rejects(
+    recordRender((...args) => events.push(args), 'shutdown.pdf', { previewDpi: 72 },
+      () => limit(sites[0], render)),
+    { code: 'WORKER_FAILED', exitCode: 17 },
+  );
+  assert.deepEqual(events, [
+    ['start', 'shutdown.pdf', { previewDpi: 72 }],
+    ['failed', 'shutdown.pdf', {
+      previewDpi: 72, code: 'WORKER_FAILED', exitCode: null, signal: null, workerExitCode: 17,
+    }],
+  ]);
   children.stopped(1);
   const result = await limit(sites[1], render);
   assert.equal(result.pdf.subarray(0, 5).toString(), '%PDF-');

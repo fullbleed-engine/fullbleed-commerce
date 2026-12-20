@@ -17,10 +17,16 @@ test('a render is only a start until the caller has written its output', async (
   assert.deepEqual(events, [['start', file, details]]);
 });
 
-for (const [reason, fields, code, exitCode, signal] of [
+for (const [reason, fields, code, exitCode, signal, worker = {}] of [
   ['signal', { code: 'PROCESS_FAILED', exitCode: null, signal: 'SIGSEGV' }, 'PROCESS_FAILED', null, 'SIGSEGV'],
   ['numeric status', { code: 'PROCESS_FAILED', exitCode: 139, signal: null }, 'PROCESS_FAILED', 139, null],
-  ['worker shutdown', { code: 'WORKER_FAILED', signal: 'SIGTERM' }, 'WORKER_FAILED', null, null],
+  ['worker without status', { code: 'WORKER_FAILED', signal: 'SIGTERM' }, 'WORKER_FAILED', null, null],
+  ['worker shutdown', { code: 'WORKER_FAILED', exitCode: 17, signal: 'SIGTERM' },
+    'WORKER_FAILED', null, null, { workerExitCode: 17 }],
+  ['worker without a reply', { code: 'WORKER_FAILED', exitCode: 0 },
+    'WORKER_FAILED', null, null, { workerExitCode: 0 }],
+  ['invalid worker status', { code: 'WORKER_FAILED', exitCode: '17' }, 'WORKER_FAILED', null, null],
+  ['unrelated status', { code: 'ABORTED', exitCode: 17 }, 'ABORTED', null, null],
   ['invalid fields', { code: 'PROCESS_FAILED', signal: 'unknown', exitCode: 'unknown' }, 'PROCESS_FAILED', null, null],
   ['unknown code', { code: 'untrusted' }, 'UNKNOWN', null, null],
 ]) {
@@ -32,7 +38,7 @@ for (const [reason, fields, code, exitCode, signal] of [
     await assert.rejects(call, actual => actual === error);
     assert.deepEqual(events, [
       ['start', file, details],
-      ['failed', file, { ...details, code, exitCode, signal }],
+      ['failed', file, { ...details, code, exitCode, signal, ...worker }],
     ]);
   });
 }
