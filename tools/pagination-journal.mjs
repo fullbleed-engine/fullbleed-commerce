@@ -18,6 +18,10 @@ export async function recordRender(record, file, details, render) {
     const child = code === 'PROCESS_FAILED';
     record('failed', file, {
       ...details, code,
+      // A worker can fail during shutdown even when the enclosing process exits cleanly.
+      // Keep the observed thread status separate from the process status and signal.
+      ...(code === 'WORKER_FAILED' && Number.isSafeInteger(error.exitCode)
+        ? { workerExitCode: error.exitCode } : {}),
       exitCode: child && Number.isSafeInteger(error.exitCode) ? error.exitCode : null,
       signal: child && typeof error.signal === 'string' && Object.hasOwn(constants.signals, error.signal)
         ? error.signal : null,
