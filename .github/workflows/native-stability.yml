@@ -6,21 +6,22 @@ on:
       node-version:
         description: Runtime to investigate (24.21.0 retains the failing baseline)
         type: choice
-        options: ['26.10.0', '24.21.0']
+        options: ['26.10.0', '26.15.1', '24.21.0']
         default: '26.10.0'
+      debugger:
+        description: Run directly from the checked-out source or opt in to GDB
+        type: choice
+        options: [none, gdb]
+        default: none
 
 permissions:
   contents: read
 
 jobs:
   repeat:
-    name: Linux Node ${{ inputs.node-version || '26.10.0' }} (${{ matrix.debugger }})
+    name: Linux Node ${{ inputs.node-version || '26.10.0' }} (${{ inputs.debugger }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        debugger: [none, gdb]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@v6
@@ -32,21 +33,24 @@ jobs:
           python-version: '3.11'
       - run: npm ci --ignore-scripts
       - run: python -m pip install pypdf==6.1.1
+      - run: python -m unittest discover -s test -p native_stability_test.py
       - name: Install GDB on the disposable runner
-        if: matrix.debugger == 'gdb'
+        if: inputs.debugger == 'gdb'
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends gdb
           gdb --version
       - name: Verify failure capture with controlled child processes
-        if: matrix.debugger == 'gdb'
+        if: inputs.debugger == 'gdb'
         run: python tools/check-native-diagnostic-capture.py
       - name: Five independent synthetic pagination sweeps
-        run: python tools/check-native-stability.py --runs 5 --debugger ${{ matrix.debugger }}
+        env:
+          DEBUGGER: ${{ inputs.debugger }}
+        run: python tools/check-native-stability.py --runs 5 --debugger "$DEBUGGER"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         if: always()
         with:
-          name: native-stability-${{ matrix.debugger }}
+          name: native-stability-${{ inputs.debugger }}
           path: |
             output/native-stability/
             output/native-diagnostic-capture/
