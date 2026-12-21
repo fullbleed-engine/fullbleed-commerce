@@ -68,22 +68,34 @@ passed. No failed render was converted to a passing result by retry logic.
 
 ## Reproduce and retain the next failure
 
-Use Linux, Node **24.21.0**, Python 3.11 or newer, and GDB for debugger mode:
+Use Linux, Python 3.11 or newer, and Node **26.10.0** for the current source.
+Select **24.21.0** only to compare with the historical runtime.
 
 ```sh
 npm ci --ignore-scripts
 python -m pip install pypdf==6.1.1
-python tools/check-native-diagnostic-capture.py
+python -m unittest discover -s test -p native_stability_test.py
 python tools/check-native-stability.py --runs 5 --output output/native-direct
-python tools/check-native-stability.py --runs 5 --debugger gdb --output output/native-gdb
 ```
 
 Each output directory must be new. The runner refuses to reuse old artifacts,
 stops on the first failure, bounds each child process, compares output hashes
 across repetitions, and invokes the independent PDF reader after each sweep.
-The GitHub **Native rendering diagnostics** workflow runs both modes separately
-on Ubuntu 24.04 and retains artifacts even when a job fails. Dispatch it manually
-for a specific investigation.
+The manual **Native rendering diagnostics** workflow runs the checked-out source
+directly on Ubuntu 24.04 by default. Choose `gdb` only for a separate debugger
+run. The workflow retains artifacts even when a job fails.
+
+Each complete sweep checks all 12 last-page PNGs against the SHA-256 values
+in the `retained` journal events, including the first sweep. `changedFiles`
+lists any of the 181 PDFs or 12 previews whose names or bytes differ from
+the first sweep. A preview digest verifies the file bytes. Inspect the image
+separately to judge its layout.
+
+For a direct Linux run, `exitCode` preserves Python's raw return code.
+A negative value such as `-11` records the signal name (`SIGSEGV`) in `signal`.
+An ordinary exit of `139` leaves `signal` null. Timeouts and debugger runs
+also leave it null because the supervisor can stop the child or report
+the debugger's own status.
 
 The harness passes `--diagnostic-worker` to the synthetic pagination runner so
 GDB observes the process that owns the WASM worker. It records `isolation: worker`
@@ -147,6 +159,7 @@ The native diagnostic workflow defaults to that selected runtime; its manual
 runtime selector keeps 24.21.0 available for investigating the failing baseline.
 All release checks must pass on the selected runtime before merging or deploying.
 No engine change, disabled garbage collection, automatic retry or suppressed
-failure is used as a workaround. Node 26.10.0 is a Current release, not LTS;
-reassess the supported runtime when the upstream Node 24 correction ships or
-Node 26 enters LTS. The original Node 24 crash remains open.
+failure is used as a workaround. Node 26 [entered LTS with 26.13.0](https://nodejs.org/en/blog/release/v26.13.0/).
+Select [26.15.1](https://nodejs.org/en/blog/release/v26.15.1/) to compare
+the LTS runtime without changing the Commerce deployment pin. The original
+Node 24 crash remains open.

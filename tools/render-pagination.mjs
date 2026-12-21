@@ -63,9 +63,13 @@ for (const [name, design] of Object.entries({ studio: undefined, ...designs })) 
           () => render(order, { ...options, previewDpi }));
         assert.equal(result.missingGlyphs, 0);
         await writeFile(`${out}/${stem}.pdf`, result.pdf);
-        if (result.previews.length) await writeFile(`${out}/${stem}-last.png`, result.previews.at(-1));
+        const preview = result.previews.at(-1);
+        if (preview) await writeFile(`${out}/${stem}-last.png`, preview);
         documents.push({ file: `${stem}.pdf`, design: name, paper, mode, items: count, pages: result.pages, missingGlyphs: result.missingGlyphs, engineVersion: result.engineVersion, sha256: createHash('sha256').update(result.pdf).digest('hex') });
-        record('retained', `${stem}.pdf`, { pages: result.pages, sha256: documents.at(-1).sha256 });
+        record('retained', `${stem}.pdf`, {
+          pages: result.pages, sha256: documents.at(-1).sha256,
+          ...(preview ? { previewSha256: digest(preview) } : {}),
+        });
       }
       console.log(`${name} ${paper} ${mode}: ${counts.length} PDFs retained`);
     }

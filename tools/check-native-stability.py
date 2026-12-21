@@ -42,6 +42,45 @@ def run_logged(command, *, cwd, env, log, timeout=180):
             return {'exitCode': child.returncode, 'timedOut': True}
 
 
+def direct_signal(returncode, *, debugger, timed_out):
+    """Only a negative direct POSIX wait status identifies a signal here."""
+    if os.name != 'posix' or debugger or timed_out or returncode >= 0:
+        return None
+    try:
+        return signal.Signals(-returncode).name
+    except ValueError:
+        return None
+
+
+def preview_evidence(directory, progress):
+    """Verify saved 32-item previews against the bytes the worker returned."""
+    expected = {file.stem + '-last.png' for file in directory.glob('*-32.pdf')}
+    retained = {}
+    for event in progress:
+        if event['phase'] == 'retained' and event.get('previewSha256'):
+            name = Path(event['file']).stem + '-last.png'
+            if name in retained:
+                return {}, ['Duplicate preview record for ' + name]
+            retained[name] = event['previewSha256']
+    problems = []
+    if len(expected) != 12:
+        problems.append(f'Expected 12 preview orders, found {len(expected)}')
+    hashes = {}
+    for file in sorted(directory.glob('*.png')):
+        data = file.read_bytes()
+        hashes[file.name] = hashlib.sha256(data).hexdigest()
+        if not data.startswith(b'\x89PNG\r\n\x1a\n'):
+            problems.append('Missing PNG signature for ' + file.name)
+    for name in sorted(expected | retained.keys() | hashes.keys()):
+        if name not in expected:
+            problems.append('Unexpected preview ' + name)
+        elif name not in hashes:
+            problems.append('Missing preview ' + name)
+        elif retained.get(name) != hashes[name]:
+            problems.append('Missing or mismatched preview digest for ' + name)
+    return hashes, problems
+
+
 def main():
     args = arguments()
     root = Path(__file__).resolve().parents[1]
@@ -90,6 +129,7 @@ def main():
         start = time.monotonic()
         item = {'run': index, **run_logged(command, cwd=root, env=env, log=folder / 'process.log')}
         item['seconds'] = round(time.monotonic() - start, 3)
+        item['signal'] = direct_signal(item['exitCode'], debugger=debugger, timed_out=item['timedOut'])
         journal = pdfs / 'progress.jsonl'
         progress = []
         item['journalError'] = None
@@ -103,17 +143,24 @@ def main():
                 break
         item['lastProgress'] = progress[-1] if progress else None
         item['pdfs'] = len(list(pdfs.glob('*.pdf')))
+        item['previews'] = len(list(pdfs.glob('*.png')))
         item['debuggerStopped'] = 'FULLBLEED_DEBUGGER_STOPPED_WITH_LIVE_INFERIOR' in (folder / 'process.log').read_text()
         item['complete'] = (pdfs / 'rendered.json').exists() and bool(progress) and progress[-1]['phase'] == 'complete'
         item['ok'] = item['exitCode'] == 0 and not item['timedOut'] and not item['debuggerStopped'] and not item['journalError'] and item['complete'] and item['pdfs'] == 181
         if item['ok']:
+            previews, problems = preview_evidence(pdfs, progress)
+            item['previewErrors'] = problems
             check = run_logged([sys.executable, str(root / 'tools/check-pagination.py'), str(pdfs)],
                                cwd=root, env=env, log=folder / 'independent-reader.log')
             item['independentReader'] = check
-            item['ok'] = check['exitCode'] == 0 and not check['timedOut']
+            item['ok'] = check['exitCode'] == 0 and not check['timedOut'] and not problems
             hashes = {file.name: hashlib.sha256(file.read_bytes()).hexdigest() for file in sorted(pdfs.glob('*.pdf'))}
-            item['matchesFirstRun'] = reference is None or hashes == reference
-            reference = reference or hashes
+            hashes.update(previews)
+            if reference is None:
+                reference = hashes
+            item['changedFiles'] = sorted(name for name in reference.keys() | hashes.keys()
+                                          if reference.get(name) != hashes.get(name))
+            item['matchesFirstRun'] = not item['changedFiles']
             item['ok'] = item['ok'] and item['matchesFirstRun']
         report['runs'].append(item)
         report['ok'] = len(report['runs']) == args.runs and all(run['ok'] for run in report['runs'])
