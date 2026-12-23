@@ -1,7 +1,7 @@
 Fullbleed Commerce contains components under separate licenses.
 
-src/documents.js, src/templates.js, src/node.js, src/browser-worker.js, shopify/*.js, test/, and
-tools/ are MIT licensed. See LICENSES/MIT-Fullbleed.txt.
+src/documents.js, src/templates.js, src/node.js, src/browser-worker.js, shopify/*.js, test/,
+designer/, and tools/ are MIT licensed. See LICENSES/MIT-Fullbleed.txt.
 
 src/admin.js, src/template-editor.js, src/template-editor.css, src/editor-entry.js,
 pro/, wordpress/, and the Fullbleed application additions under

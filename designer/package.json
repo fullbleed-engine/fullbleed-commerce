@@ -1,0 +1,16 @@
+{
+  "name": "fullbleed-commerce-designer",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test design.test.mjs"
+  },
+  "devDependencies": {
+    "css-tree": "3.2.1",
+    "esbuild": "0.28.2",
+    "htmlparser2": "12.0.0",
+    "pdfjs-dist": "6.5.438"
+  }
+}

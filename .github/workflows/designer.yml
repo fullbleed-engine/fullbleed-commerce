@@ -1,0 +1,85 @@
+name: Commerce PDF designer
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'designer/**'
+      - 'fixtures/order.json'
+      - 'docs/wordpress-directory/**'
+      - '.wordpress-org/**'
+      - 'tools/prepare-wordpress-release.py'
+      - 'tools/browser-requirements.txt'
+      - '.github/workflows/designer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'designer/**'
+      - 'fixtures/order.json'
+      - 'docs/wordpress-directory/**'
+      - '.wordpress-org/**'
+      - 'tools/prepare-wordpress-release.py'
+      - 'tools/browser-requirements.txt'
+      - '.github/workflows/designer.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commerce-designer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26.10.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Verify the public plugin and its release evidence
+        run: |
+          python tools/prepare-wordpress-release.py
+          python tools/prepare-wordpress-release.py --verify
+      - name: Build the isolated static site
+        working-directory: designer
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm test
+      - name: Download and inspect both PDFs and both templates
+        run: |
+          python -m pip install -r tools/browser-requirements.txt
+          python -m playwright install --with-deps chrome
+          cd designer
+          python check.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: always()
+        with:
+          name: designer-checks
+          path: designer/target/evidence/
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: designer/target/site
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

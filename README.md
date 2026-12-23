@@ -3,6 +3,12 @@
 Designed order documents for online stores, powered by the unchanged MIT-licensed
 Fullbleed engine. **Developer preview; paid sales and marketplace listings are not live.**
 
+[**Design a PDF in your browser**](https://fullbleed-engine.github.io/fullbleed-commerce/).
+Choose a packing slip or order summary, change the type and color, and check
+a 36-item order across pages. Download the PDF or export the editable template
+for the free WooCommerce plugin. The [designer source](designer/) includes
+the build and browser tests.
+
 ## Products
 
 | Package | What is implemented | Distribution direction |
@@ -26,8 +32,10 @@ PDFs locally with `npm run examples`.
 
 [Open a sample store in your browser](https://playground.wordpress.net/?storage=temp&blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/main/playground/blueprint.json).
 Try the free editor and download real PDFs from two fictional orders without an
-account, payment or store connection. The sample store is temporary; export your
-template to keep it. The [walkthrough](https://docs.fullbleed.dev/guides/woocommerce/)
+account, payment or store connection. To bring a design across, select the same document type,
+open **Customize selected document**, then **Import template**. Use **Preview PDF**
+to check it with this store's order. Export your work before leaving the temporary
+store. The [walkthrough](https://docs.fullbleed.dev/guides/woocommerce/)
 includes an actual sample PDF and explains the automated workflows.
 
 Download the free plugin from the
