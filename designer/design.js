@@ -27,6 +27,7 @@ const styles = {
 // Keep every order value dynamic when the design moves to a store.
 export function design({ kind, paper, style, accent, note }) {
   if (!Object.hasOwn(styles, style)) throw new Error('Choose a print style.');
+  if (!/^#[0-9a-f]{6}$/i.test(accent)) throw new Error('Enter a six-digit hex color such as #C5542D.');
   if (note.includes('{{') || note.length > 120) throw new Error('Use a short closing note without template fields.');
   const template = starterTemplate({ kind, paper, accent });
   const extra = styles[style].replaceAll('ACCENT', accent);

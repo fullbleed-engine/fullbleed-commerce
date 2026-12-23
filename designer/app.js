@@ -17,9 +17,24 @@ let pdfTask;
 let pageNumber = 1;
 let drawing = 0;
 
+function colorValue() {
+  const raw = byId('hex').value.trim();
+  return /^#?[0-9a-f]{6}$/i.test(raw) ? '#' + raw.slice(-6).toLowerCase() : '';
+}
+function syncColor() {
+  const color = colorValue();
+  byId('hex').setAttribute('aria-invalid', String(!color));
+  if (color) byId('accent').value = color;
+  byId('swatch').style.backgroundColor = color || 'transparent';
+}
+if (byId('accent').type !== 'color') byId('accent').hidden = true;
+byId('hex').onblur = () => {
+  if (colorValue()) byId('hex').value = colorValue().toUpperCase();
+};
+
 function options() {
   return { kind, paper: byId('paper').value, style: selected('style'),
-    accent: byId('accent').value, note: byId('note').value };
+    accent: colorValue(), note: byId('note').value };
 }
 function source() {
   return { schema: TEMPLATE_SCHEMA, html: byId('html').value, css: byId('css').value, kind };
@@ -134,7 +149,7 @@ function changed(delay = 250) {
   pdfTask = undefined;
   byId('pdf').disabled = byId('template').disabled = true;
   byId('prev').disabled = byId('next').disabled = true;
-  byId('hex').textContent = byId('accent').value.toUpperCase();
+  syncColor();
   byId('reader').querySelector('p').textContent = '';
   byId('preview').setAttribute('aria-busy', 'true');
   byId('count').textContent = 'Rendering…';
@@ -143,15 +158,16 @@ function changed(delay = 250) {
 }
 
 document.querySelector('.panel').addEventListener('input', event => {
+  if (event.target.id === 'accent') byId('hex').value = event.target.value.toUpperCase();
   if (event.target.name === 'kind') {
-    drafts.set(kind, { ...options(), template: byId('source').hidden ? null : source() });
+    drafts.set(kind, { ...options(), hex: byId('hex').value, template: byId('source').hidden ? null : source() });
     kind = selected('kind');
     const draft = drafts.get(kind);
     if (draft) {
       byId('paper').value = draft.paper;
       setRadio('style', draft.style);
-      byId('accent').value = draft.accent;
     }
+    byId('hex').value = draft?.hex ?? (colorValue() || '#c5542d').toUpperCase();
     byId('note').value = draft?.note || '';
     showSource(draft?.template);
   }

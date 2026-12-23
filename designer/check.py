@@ -42,6 +42,12 @@ def check(browser, url):
 
     page.route('**/*', static_only)
 
+    def screenshot(name):
+        # WebKit's Playwright screenshot helper injects an inline stylesheet.
+        # Keep the real site CSP and the console-error check intact.
+        if browser.browser_type.name != 'webkit':
+            page.screenshot(path=out/name, full_page=True)
+
     def ready():
         page.locator('#preview[aria-busy=false]').wait_for()
         assert re.fullmatch(r'\d+ / \d+', page.inner_text('#count')), (page.inner_text('#status'), errors)
@@ -68,11 +74,15 @@ def check(browser, url):
     try:
         page.goto(url)
         ready()
-        page.screenshot(path=out/'desktop.png', full_page=True)
+        screenshot('desktop.png')
         _, text = pdf('order-summary')
         assert 'CF-1042' in text and '$282.96' in text and 'Stoneware' in text, text[:500]
         page.check('[name=style][value=press]')
         page.select_option('#paper', 'Letter')
+        page.fill('#hex', '123xyz')
+        page.locator('#status.error').wait_for()
+        assert page.is_disabled('#pdf') and page.is_disabled('#template')
+        page.fill('#hex', '136B75')
         page.fill('#note', 'Pack & post with care')
         ready()
         page.click('#customize')
@@ -91,9 +101,11 @@ def check(browser, url):
         assert 'Pack & post with care' in text and 'STUDIO ORDER' in re.sub(r'\s+', ' ', text), text[:500]
         summary = json.loads(save('template', 'order-summary.json').read_bytes())
         assert summary['kind'] == 'order-summary' and '{{order.number}}' in summary['html']
+        assert '#136b75' in summary['css'] and page.input_value('#hex') == '#136B75'
         assert 'CF-1042' not in str(summary) and 'Alex Morgan' not in str(summary)
         assert page.locator('#transfer').evaluate('el => el.open')
         page.check('[name=kind][value=packing-slip]')
+        page.fill('#hex', '#C5542D')
         page.check('[name=style][value=line]')
         page.fill('#note', 'Packed by the studio')
         page.select_option('#sample', 'long')
@@ -120,12 +132,13 @@ def check(browser, url):
         page.check('[name=kind][value=order-summary]')
         ready()
         assert 'STUDIO ORDER' in page.input_value('#html')
+        assert page.input_value('#hex') == '#136B75'
         page.set_viewport_size({'width': 360, 'height': 780})
         page.check('[name=kind][value=packing-slip]')
         ready()
         page.locator('nav .jump').click()
         assert page.locator('#preview').bounding_box()['y'] < 400
-        page.screenshot(path=out/'mobile.png', full_page=True)
+        screenshot('mobile.png')
         _, text = pdf('mobile')
         assert 'Packed by the studio' in text and 'CF-1042' in text and '$' not in text
         assert not errors, errors
@@ -133,7 +146,7 @@ def check(browser, url):
         (out/'verification.json').write_text(json.dumps(report, indent=2), encoding='utf8')
         print(json.dumps(report))
     except Exception:
-        page.screenshot(path=out/'failure.png', full_page=True)
+        screenshot('failure.png')
         print(page.inner_text('#status'), page.inner_text('#count'), errors)
         raise
     finally:

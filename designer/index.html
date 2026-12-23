@@ -55,8 +55,12 @@
           <select id="paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select>
         </div>
         <div class="row">
-          <label for="accent">Accent color</label>
-          <div class="color"><span id="hex"></span><input id="accent" type="color" value="#c5542d"></div>
+          <label for="hex">Accent color</label>
+          <div class="color">
+            <input id="hex" type="text" value="#C5542D" placeholder="#C5542D" aria-describedby="hex-help" autocomplete="off" spellcheck="false">
+            <span id="hex-help" class="sr">Enter six hex digits with or without a leading #.</span>
+            <span id="swatch"><input id="accent" type="color" value="#c5542d" aria-label="Pick an accent color"></span>
+          </div>
         </div>
         <label for="note">Closing note</label>
         <input id="note" type="text" maxlength="120" placeholder="Use the store’s default footer">
