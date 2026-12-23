@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; font-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Free WooCommerce packing slip &amp; order summary designer | Fullbleed</title>
+  <meta name="description" content="Style a WooCommerce packing slip or order summary with sample orders. Preview and download a real PDF and an editable Fullbleed template in your browser.">
+  <link rel="canonical" href="https://fullbleed-engine.github.io/fullbleed-commerce/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="screen.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#preview">Skip to PDF preview</a>
+  <header>
+    <a class="brand" href="https://docs.fullbleed.dev/"><img src="icon.svg" width="31" height="31" alt="">Fullbleed <span>Commerce</span></a>
+    <nav aria-label="Learn more">
+      <a class="jump" href="#preview">View PDF ↓</a>
+      <a href="https://docs.fullbleed.dev/guides/woocommerce/">WooCommerce guide</a>
+      <a href="https://github.com/fullbleed-engine/fullbleed-commerce/tree/main/designer">Source</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="title">
+      <p class="kicker">WooCommerce &nbsp; / &nbsp; Free tool</p>
+      <h1 id="title" tabindex="-1">Order PDF designer</h1>
+      <p>Try a fictional order. Bring your design into WooCommerce as an editable template.</p>
+      <noscript>This tool needs JavaScript to create PDFs in your browser.</noscript>
+      <div class="switches">
+        <fieldset>
+          <legend class="sr">Document type</legend>
+          <div class="tabs">
+            <label><input type="radio" name="kind" value="order-summary" checked><span>Order summary</span></label>
+            <label><input type="radio" name="kind" value="packing-slip"><span>Packing slip</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="row">
+        <label for="sample">Sample order</label>
+        <select id="sample"><option value="short">CF-1042 · 2 items</option><option value="long">CF-1043 · 36 items</option></select>
+      </div>
+      <div id="settings">
+        <fieldset>
+          <legend>Print style</legend>
+          <div class="styles">
+            <label><input type="radio" name="style" value="studio" checked><span><b aria-hidden="true">Aa</b>Studio</span></label>
+            <label><input type="radio" name="style" value="press"><span><b aria-hidden="true">Aa</b>Press</span></label>
+            <label><input type="radio" name="style" value="line"><span><b aria-hidden="true">Aa</b>Line</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <label for="paper">Paper</label>
+          <select id="paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select>
+        </div>
+        <div class="row">
+          <label for="accent">Accent color</label>
+          <div class="color"><span id="hex"></span><input id="accent" type="color" value="#c5542d"></div>
+        </div>
+        <label for="note">Closing note</label>
+        <input id="note" type="text" maxlength="120" placeholder="Use the store’s default footer">
+        <button id="customize" class="link">Edit HTML &amp; CSS</button>
+      </div>
+      <div id="source" hidden>
+        <p>Keep the order fields inside double braces. Use store copy only. Anything you type here is included in your template.</p>
+        <label for="html">HTML</label>
+        <textarea id="html" rows="7" spellcheck="false" autocapitalize="off"></textarea>
+        <label for="css">Print CSS</label>
+        <textarea id="css" rows="6" spellcheck="false" autocapitalize="off"></textarea>
+        <button id="back" class="link">Return to style controls</button>
+      </div>
+      <div class="actions">
+        <button id="pdf" disabled>Download PDF</button>
+        <button id="template" disabled>Export template</button>
+      </div>
+      <p id="status" role="status">Starting the PDF engine…</p>
+      <details id="transfer">
+        <summary>Use this template in WooCommerce</summary>
+        <ol>
+          <li>Click <strong>Export template</strong> to keep the JSON file. The sample order stays out of the template.</li>
+          <li>Try the <a href="https://playground.wordpress.net/?storage=temp&amp;blueprint-url=https://raw.githubusercontent.com/fullbleed-engine/fullbleed-commerce/main/playground/blueprint.json" target="_blank" rel="noopener">temporary sample store</a> or install the <a href="PLUGIN_ZIP">free plugin ZIP (PLUGIN_VERSION)</a> on a staging store.</li>
+          <li>Open <strong>WooCommerce → Fullbleed documents</strong>. Enter an order ID and select the same document type.</li>
+          <li>Choose <strong>Customize selected document</strong>. Back up any existing design first, then choose <strong>Import template</strong>. Preview the PDF before saving.</li>
+        </ol>
+      </details>
+    </section>
+    <section id="preview" aria-label="PDF preview" tabindex="-1" aria-busy="true">
+      <div class="toolbar">
+        <strong>PDF preview</strong>
+        <div class="pages">
+          <button id="prev" aria-label="Previous page" disabled>←</button>
+          <span id="count" aria-live="polite">Loading…</span>
+          <button id="next" aria-label="Next page" disabled>→</button>
+        </div>
+        <button id="zoom" aria-pressed="false">Zoom in</button>
+      </div>
+      <div id="paperView" tabindex="0" role="region" aria-label="Page image"><canvas role="img" aria-label="Sample PDF page"></canvas></div>
+      <a class="jump" href="#title">Return to design ↑</a>
+      <details id="reader"><summary>Read page text</summary><p></p></details>
+    </section>
+  </main>
+  <footer>
+    <span>Made with <a href="https://docs.fullbleed.dev/">Fullbleed</a>. Rendering runs in your browser. Export your work before leaving.</span>
+    <a href="licenses.txt">Licenses</a>
+  </footer>
+</body>
+</html>
